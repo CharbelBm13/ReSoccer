@@ -18,7 +18,21 @@ export async function regisUser(data){
     const sql = `INSERT INTO users( name, lastname, email, phone, age, password) 
     VALUES (?,?,?,?,?,?) `
 
+    const sql_found = `SELECT * FROM users WHERE email = ?`;
+
     return new Promise((resolve, reject) => {
+
+        db.query(sql_found,[mail], (err, results) => {
+            if (err) {
+                console.log("ERROR QUERY:", err);
+                reject(err);
+            }
+            if (results.length > 0) {
+                return reject(new Error("Usuario ya registrado"));
+            }
+
+
+
         db.query(sql,[
             nombre,
             apellido,
@@ -33,6 +47,7 @@ export async function regisUser(data){
             }
             resolve(results);
         }
+        )}
         );
     });
 }

@@ -30,6 +30,7 @@ export function Header() {
                     <Link to="/">Inicio</Link>
                     <Link to="/fields">Campos</Link>
                     <Link to="/reserves">Reservas</Link>
+                    {user && (<Link to="/profile">Perfil</Link>)}
             </nav>
 
             <div className="login-button">
