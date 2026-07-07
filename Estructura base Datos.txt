@@ -1,0 +1,164 @@
+frontend/src/
+│
+├── app/
+│   └── router/
+│
+├── layouts/
+│   ├── MainLayout.jsx
+│   └── DashboardLayout.jsx
+│
+├── pages/
+│   ├── HomePage.jsx
+│   ├── NotFoundPage.jsx
+│   └── UnauthorizedPage.jsx
+│
+├── features/
+│   │
+│   ├── auth/
+│   │   ├── pages/
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── RegisterPage.jsx
+│   │   ├── context/
+│   │   └── services/
+│   │
+│   ├── fields/
+│   │   ├── pages/
+│   │   │   ├── FieldsPage.jsx
+│   │   │   └── FieldDetailsPage.jsx
+│   │   ├── components/
+│   │   │   ├── FieldCard.jsx
+│   │   │   └── FieldInfo.jsx
+│   │   └── services/
+│   │
+│   ├── reservations/
+│   │   ├── pages/
+│   │   │   ├── ReservationsPage.jsx
+│   │   │   └── CreateReservationPage.jsx
+│   │   ├── components/
+│   │   │   ├── ReservationForm.jsx
+│   │   │   ├── ReservationCard.jsx
+│   │   │   └── Calendar.jsx
+│   │   └── services/
+│   │
+│   └── profile/
+│       ├── pages/
+│       │   └── ProfilePage.jsx
+│       ├── components/
+│       └── services/
+│
+├── components/
+│   ├── Navbar/
+│   ├── Footer/
+│   ├── Button/
+│   └── Modal/
+│
+└── services/
+    └── api.js
+
+
+backend/src/
+│
+├── config/
+│   ├── database.js
+│   └── env.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── roleMiddleware.js
+│   └── errorMiddleware.js
+│
+├── features/
+│
+│   ├── auth/
+│   │   ├── auth.routes.js
+│   │   ├── auth.controller.js
+│   │   └── auth.service.js
+│
+│   ├── users/
+│   │   ├── users.routes.js
+│   │   ├── users.controller.js
+│   │   └── users.service.js
+│
+│   ├── fields/
+│   │   ├── fields.routes.js
+│   │   ├── fields.controller.js
+│   │   └── fields.service.js
+│
+│   ├── reservations/
+│   │   ├── reservations.routes.js
+│   │   ├── reservations.controller.js
+│   │   └── reservations.service.js
+│
+│   └── notifications/
+│       ├── notifications.service.js
+│       └── email.service.js
+│
+├── prisma/
+│
+├── app.js
+└── server.js
+
+
+
+
+
+
+
+
+
+
+
+src/
+│
+├── app/
+│   ├── router/
+│   └── providers/
+│
+├── pages/
+│   ├── HomePage.jsx
+│   ├── LoginPage.jsx
+│   ├── RegisterPage.jsx
+│   └── NotFoundPage.jsx
+│
+├── features/
+│   ├── auth/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── context/
+│   │   └── pages/
+│   │
+│   ├── reservations/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── pages/
+│   │   └── types/
+│   │
+│   ├── fields/
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── pages/
+│   │
+│   └── admin/
+│       ├── components/
+│       ├── services/
+│       └── pages/
+│
+├── components/
+│   ├── Navbar/
+│   ├── Footer/
+│   ├── Button/
+│   └── Modal/
+│
+├── layouts/
+│   ├── MainLayout.jsx
+│   └── AdminLayout.jsx
+│
+├── services/
+│   └── api.js
+│
+├── utils/
+├── hooks/
+├── constants/
+└── assets/

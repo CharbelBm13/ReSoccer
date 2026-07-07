@@ -1,0 +1,224 @@
+.header{
+    background-color: #14532D;
+    color: white;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    font-family: "Inter", system-ui, sans-serif;
+}
+.logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+
+.nav-links{
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: white;
+    opacity: 0.8;
+    padding-right: 2.6rem;
+    padding-left: 2.6rem;
+    font-size: 1.4rem;
+    transition: opacity 0.2s ease;
+    
+}
+
+.nav-links a:hover{
+    opacity: 1;
+    color: #6EC1E4;
+}
+
+.side-menu-button{
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    color : #22C55E;
+    background-color: transparent;
+}
+
+
+.login-button button{
+    border-radius: 8px;
+    border: none;
+    background-color: #22C55E;
+    color: white;
+    opacity: 1;
+    font-size: 20px;
+    padding: 0.5rem;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease;
+}
+
+.login-button > button:hover{
+    opacity: 0.9;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* MENU LATERAL */
+
+
+.side-menu {
+  position: fixed;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  top: 0;
+  left: 0;
+  width: 75%;
+  height: 100dvh;
+  background: #14532D;
+  color: white;
+  z-index: 1000;
+
+  transform: translateX(-100%); /* SALGA DE IZQ A DRCH */
+  transition: transform 0.5s ease;
+}
+
+.side-menu.show {
+  transform: translateX(0); /* SEA VISIBLE */
+}
+
+/* HEADER DEL MENU LARTERAL */
+
+.side-menu-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin : 1rem;
+    font-weight: bold;
+}
+
+.side-menu-header span{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 5.5vw;
+}
+
+.close-button{
+    background-color: transparent;
+    color : white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* LINKS A LAS DISTINAS PAGINAS */
+
+.side-menu ul{
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.side-menu li{
+    list-style: none;
+}
+
+.side-menu a {
+
+
+  text-decoration: none;
+  color: white;
+  padding: 1rem;
+  margin-left: 1rem;
+  transition:  0.4s ease;
+  gap: 0.75rem;
+  font-size: 5.0vw;
+  margin-right: 1rem;
+
+  display: flex;        
+  align-items: center;
+}
+
+.side-menu a:hover {
+
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    color : #6EC1E4;
+
+}
+
+.side-menu a svg {
+  width: 5.5vw;
+  height: 5.5vw;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* BOTON PARA QUE LOS USUARIOS LOGUEEN */
+
+.side-menu-login{
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.side-menu-login button{
+    width: 90%;
+    border-radius: 8px;
+    border: none;
+    background-color: #22C55E;
+    color: white;
+    opacity: 1;
+    font-size: 20px;
+    padding: 0.5rem;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease;
+}
+
+
+/* AJUSTES PARA MOVIL */
+
+@media (max-width: 768px) {
+    .nav-links{
+        display: none;
+    }
+    .login-button{
+        display: none;
+    }
+    .side-menu-button{
+        display: flex;
+        margin-right: 1rem;
+    }
+    .nav-links.menu{
+        display: flex; 
+    }
+    .header{
+        justify-content: space-between;
+    }
+    .logo{
+        margin-left: 1rem;
+    }
+}

@@ -1,0 +1,74 @@
+.tw-Card{
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: .8rem;
+    justify-content: space-between;
+}
+
+.tw-Card-Header{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tw-Card-info{
+    display: flex;
+    flex-direction: column;
+}
+
+.tw-Card-Name{
+    font-size: 15px;
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+}
+
+.tw-Card-avatar{
+    width: 48px;
+    height: 48px;
+    border-radius: 1000px;
+}
+
+.tw-Card-follow{
+    margin-left: 16px;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s ease background-color;
+    border: 1px solid blue
+}
+
+.tw-Card-follow.is-following{
+    border: 1px solid rgb(158, 158, 158);
+    color: #fff;
+    background: transparent;
+    width: 140px;
+}
+
+.tw-Card-stopFollow{
+    display: none;
+}
+.tw-card-text{
+    display: block;
+}
+
+.tw-Card-follow.is-following:hover{
+    background-color: rgb(24, 0, 0);
+    color: red;
+    border: 1px solid red;
+}
+
+.tw-Card-follow:hover{
+    opacity: .9;
+}
+
+.tw-Card-follow.is-following:hover .tw-Card-stopFollow{
+    display: block;
+} 
+
+.tw-Card-follow.is-following:hover .tw-card-text{
+    display: none;
+} 
+

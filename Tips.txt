@@ -1,0 +1,115 @@
+React hace uso de renderizacion de los elementos, pero este no puiede renderizarlos directamente con codigo proveniente de HTML, si no que tienes que tu mismo crear
+dicho elemento de la siguiente manera: 
+    const button = React.createElement('button'//El tipo de elemento que queremos añadir, null o {"data-id": 123} //aqui va los diferentes apartados de un elemento de HTML, 
+    'Me gusta' // Y por ultimo aqui va lo que queremos que haya escrito en este mismo elemento)
+
+Y para renderizar dicho elemento hariamos uso de:
+    root.render(button) //Aqui unicamente puede ir un elemeno
+
+Y si lo que queremos es renderizar 3 elementos por ejemplo, siendo Button1, Button2 y Button3, tendriamos que crear otro elemento que los envuelva:
+    const Fragmento = React.createElement(React.Fragment, null, [Button1, Button2, Button3]) // se podria usar con div, pero los mas recomendable es que tu codigo
+    HTML, este lo mas simplificado posible, es por eso que React cuenta con React.Fragment
+
+Y para renderizar dicho elemento hariamos uso de:
+    root.render(Fragmento) //Aqui unicamente puede ir un elemeno
+
+//Codigo Junto
+
+const button1 = React.createElement('button', {"data-id": 123}, 'Me gusta')
+const button2 = React.createElement('button', {"data-id": 123}, 'Me gusta')
+const button3 = React.createElement('button', {"data-id": 123}, 'Me gusta')
+
+const Fragmento = React.createElement(React.Fragment, null, [Button1, Button2, Button3])
+root.render(Fragmento)
+
+
+Ahora se hara uso de JSX, que es una manera mas simple de realizar el codigo, ya que este sera almos mas intuitivo y mas corto de escribir.
+
+<React.Fragment>
+    <button data-id="123">Button 1 </button>
+    <button data-id="123">Button 2 </button>
+    <button data-id="123">Button 3 </button>
+</React.Fragment>
+
+En JSX tambien puede hacer uso de {} para llamar a funciones o algo que contenga o devuelva un valor.
+
+    const element = <strong>Numero aleatorio. {math.random}
+    const nombre = 'Pepe'
+    const element1 = <h1>Mi nombre es {nombre}<h1>
+
+A la hora de programar, cuando demos nombre a un componente este debe estar siempre en PascalCase, es decir junto (sin separacion por guiones), y cada elemento del nombre en Mayuscula
+, esto es necesario para que React pueda diferenciar si se trata de un elemento de HTML o no
+
+
+Cuando queremos Renderizar un componente que se encuentra en otro archivo, este debe contener una funcion que tenga export y dentro de nuestro archivo main, o en el que llamemos a dicho componente, 
+tenemos que importar import { App } from './App.jsx'
+
+En cuanto a Css, lo mejor es crear un propio archivo a parte donde contenga todos los estilos de css que vayamos a usar, y lo mejor para ello, es darle a cada elemento una clase, pero a diferencia de HTML normal,
+para darle nombre a una clase habria que hacer uso de className y no solamente de class, ya que este esta reservado para crear clases dentro de java.
+
+A la hora de darle nombre a nuestra clases, lo mas aconsejable seria ponerle un nombre que concuerde con la parte de la pagina que estamos haciendo, en caso del ejemplo del card de Twitter, ponerle un prefijo como tw-Card, tw-Card-Header, etc.
+
+A la hora de usar la componentes, no puede ser reutilizadas a menos que estas reciban parametros de entrada, ya que si no siempre estarian haciendo lo mismo y no cambiaria en nada.
+
+La mejor practica para aplicar por ejenmplo un margen bottom sobre ciertos elementos de nuetra UI, es meterlos en un contenerdor y a nivel de App (nuestro Index.css),
+aplicarle ahi el margen
+
+En JavaScript puedes mandar la llamada a una funcion o funcion a secas y procesarlo en la pagina a la que esta siendo enviado, como es el caso de format, para añadir el @ automaticamente
+
+Diferencia entre componente y elemento: Un componente se puede decir que es una factoria de elementos y un componente es una funcion que al ejecutarla te devuelve un elemento
+
+En react las Props (lo que enviamos a react para luego renderizarlo), debve ser inmutable, es decir que una vez que se haya enviado y recibido, no deberia modificarse
+
+El texto que esta envuelto entre por ejemplo el Button de HTML, para ponerle un nombre que aparezca en pantalla, se le da el nombre de Children, y puede recibirse por react para ser renderizado, sin tener que enviarle un Prop
+Para obtener este habria que crear una Prop especial pero dentro de donde React las recibe y renderiza, y darle el nombre de children, este no tiene porque ser simplemente un texto, puede tratarse de una componente de HTMl como lo es un h1
+
+El hacer el uso de children es conveniente cuando queremos que dicho componente sea el mas importante y sea muy extesible y usemos varios elementos
+
+Las Props podemos darles valores por defecto si es que no recibimos ninguna en algun caso, para que al menos tenga algoç
+
+En caso de que queramos mandar como Objeto las Props para no mandarlas direcatmente, creariamos el objeto const Objeto = {diferentes Props} y a la hora de mandarlo a la funcion seria {... Objeto}, aunque no suele ser lo mejor, y es mejor mandarlo como Props
+
+Por ultimo vamos a aprender en esta primera clase lo que son los estados dentro de React, es decir que la pagina tenga estados o guarde estados de ciertas cosas, como puede ser que guarde el estado de las personas que estas siguiendo o no en dicho momento,
+por ello vamos a dejar de enviar el isFollowing como una Prop y pasaremos a usar los estados de react, importandolo en nuestro programa
+
+Siempre que se utilice una Prop para inicializar un estado, se tiene que tener en cuenta que unicamente va a utilizarse al inicio, por mucho que esta cambie. 
+
+Cuando se hacen uso de los array o listas en React, estas deben contener un valor Key, que sea el que identifique (tiene que ser unico, como la id de la base de datos) a cada uno de los elementos diferentes de nuestro array (El map)
+
+Los States siempre son inmutable, por ende siempre que quieras modificarlo, tendras que crear una copia de este y modificaras unicamente el valor del State y no el State completo (Mirar spread y rest operator)
+
+La actualizacion de un State en React es Asincrono, es decir, cuando lo actualiza el State, no bloquea las lineas de codigo que haya justo debajo de este.
+
+UseEffect es otro de los Hooks con los que cuenta react, este como State, tambien rcibe dos parametros, siendo el primero un codigo cualquiera, es decir en forma de funcion, y el siguiente una lista de dependencias, la cual puede estar vacia, pero esto hara
+que cada vez que nuestro componente se renderice, se ejecute dicho  codigo, por ende estas dependencias serviran para saber cuando ejecutar dicho codigo arbitrario.
+
+Dentro de un condicional nunca puede haber la delcaracion de un Hook, siendo estos useState, useEffect, etc.
+
+En el useEffect, una buena practica si usamos alguna subcripcion dentro del codigo que ejecuta (addEventListener por ejemplo), seria limpiar el "estado" anterior cada vez que se cumpla la condición de nuestro Effect para lanzar el codigo del mismo.
+
+Para la Prueba de React tecnica, hemos hecho uso por primera vez de fetch para la recogida de datos, esta es la manera mas basica que tiene React para tomar los datos sin hacer ningun tipo de uso de otras librerias, como podrian ser React Query.
+
+En el caso de la prueba que estamos realizando, nos dan APIs para nosotros extraer los json (query trabaja con jsons), pero hay veces que nos puede dar la documentacion y nosotros tener que buscarla
+
+Si queremos separar la logica de nuestro programa y una de dichas funciones hace uso de setfact, al momento de separarla no podemos hacer uso en la misma del setFact, ya que forma parte de React y la logica de nuestro programa al separla seria JS.
+
+Tip para CSS, para colocar los items en una misma columna y centrados habria que hacer uso de display flex, y flex-direction center, ademas de place-items center, y en caso de dividirlos en filas o varias columnas los items,
+habría que hacer uso de un section que englobe los items, y jacerle un justify-content space-between para que haya espacio entre ambos.
+
+A la hora de usar los efectos, lo mas comodo e intuitivo es no hacer uno anidando varias funcionalidades, si no separarlo en varios
+
+Custom Hook son las unicas "funciones" donde se nos permite hacer uso y declarar otros Hooks como lo son el useState o useEffect, y unicamente para declararlo tiene que tener previo al nombre de la funcion un useNombreFuncion y tiene que ser function.
+
+A la hora de hacer una llamada a una funcion, puedes llamar normal funcion(fact) o una buena practica es hacer uso de un objeto y enviarle, es decir, funcion ({fact,name,etc}) porque asi te aseguras que va a tener el mismo nombre que recibe la fucnion,
+por ende, da igual en que orden se lo mandes porque es el mismo nombre.
+
+useRef sirve para crear una referencia del dom (los input de los forms por ejemplo), aunque para el caso de los inputs es mejor utilizar el event que se crear al hacer sumbit de un formulario en JS,
+gracias a este puedes recoger varios inputs del mismo sin tener que crear una referencia para cada uno de ellos.
+
+Hay maneras de tomar estos valores de los formularios, de manera controlada y no controlada, con el event direcatmente seria de manera noControlada, pero controlada es haciendo uso de useState, es decir, el value del input del formulario sera el valor
+de nuestro estado, pero tiene un problema que se renderiza cada vez que hay un cambio dentro del input, por ello es bueno tambien utilizar de manera noControlada
+
+(Renderizado condicional)
+
+Para que algo sera Grid responsive, al bloque que queremos que sea tenemos que añadirle por fuerza un display: grid; y además,
+grid-template-columns : repeat (auto-fit, minmax(200px, 1fr)); y también lo suyo es usar un width con %, 100% lo suyo
