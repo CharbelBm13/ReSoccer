@@ -1,21 +1,56 @@
 import {Header} from "../../components/Header.jsx";
 import {Footer} from "../../components/Footer.jsx";
 import { useAuth } from "../../Context/useAuth.jsx";
+import {useEffect, useState} from "react";
+import { ListOfUsers } from "./components/ListOfUsers.jsx";
+
+import {getUsers} from "./services/getUsers.js";
+
+
+
+import "../../Css/profile.css";
 export function Profile() {
     
-    const { user } = useAuth();
+    const { user,token } = useAuth();
+    const [usuarios, setUsuarios] = useState([]);
 
-    return (
-        <div className="page">
-            <Header />
-            <main className="profile">
-                {user.role === 1 ? (<h1>Bienvenido Administrador</h1>) : (<h1>Bienvenido Usuario</h1>)}
-                <p>Bienvenido a la página de perfil.</p>
-                <p>Nombre: {user.name}</p>
-                <p>Apellido: {user.lastname}</p>
-                <p>Correo: {user.email}</p>
-            </main>
-            <Footer/>
-        </div>
-    )
+
+    useEffect(() => {
+        getUsers(token).then(users => setUsuarios(users))
+    }, []); 
+
+
+
+    if ( user && user.role === 1 ){
+        return (
+            <div className="page">
+                <Header />
+                <main className="profile">
+                    <h1>Bienvenido Administrador</h1>
+                   <ListOfUsers users={usuarios}/>
+                </main>
+                <Footer/>
+            </div>
+        )
+    } if ( user && user.role === 1 ){
+        return (
+            <div className="page">
+                    <Header />
+                    <main className="profile">
+                        <h1>Bienvenido {user.name} {user.lastname}</h1>
+                    </main>
+                    <Footer/>
+                </div>
+        )
+    }
+
+        return (
+            <div className="page">
+                <Header />
+                <main className="profile">
+                   
+                </main>
+                <Footer/>
+            </div>
+        )        
 }

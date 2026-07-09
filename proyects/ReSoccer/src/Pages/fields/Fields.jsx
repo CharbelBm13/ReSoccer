@@ -6,7 +6,9 @@ return (
     <div className="page">
         <Header />
         <main className="fields">
-            <h1>Campos</h1>
+            <h1 className="text-5xl font-bold text-red-500">
+      Campos de Futbol
+    </h1>
             <p>Bienvenido a la página de campos.</p>
         </main>
         <Footer/>

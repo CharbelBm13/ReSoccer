@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 * {
     box-sizing: border-box; /* HACE QUE EL CONTENIDO SE AJUSTE SOLO, ASI NO SE CREAN ESPACIOS INNCESARIOS */
 }
@@ -20,4 +24,20 @@ main{
     flex: 1;
 }
 
+h1 {
+    margin: 0.67em 0;
+    font-size: 2em;
+    font-weight: bold;
+}
 
+ h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 0.67em 0;
+  }
+
+@layer components {
+  .table-row {
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
