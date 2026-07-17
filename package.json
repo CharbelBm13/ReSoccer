@@ -17,6 +17,7 @@
     "extends": "./node_modules/standard/eslintrc.json"
   },
   "dependencies": {
+    "sweetalert2": "^11.26.25",
     "vite": "^8.0.16"
   }
 }

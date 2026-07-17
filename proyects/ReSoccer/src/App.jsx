@@ -5,6 +5,7 @@ import {Reserves} from "./Pages/reserves/Reserves.jsx";
 import {Login} from "./Pages/Auth/Login.jsx";
 import { Register } from "./Pages/Auth/Signup.jsx";
 import { Profile } from "./Pages/profile/Profile.jsx";
+import { Edit } from "./Pages/profile/Edit.jsx";
 
 import { AuthProvider } from "./Context/AuthProvider.jsx";
 
@@ -18,6 +19,7 @@ function App() {
           <Route path ="/login" element = {<Login/>}/>
           <Route path="/register" element = {<Register/>}/>
           <Route path="/profile" element={<Profile />} />
+          <Route path="/users/edit/:id" element={<Edit />} />
       </Routes>
     </AuthProvider>
   );

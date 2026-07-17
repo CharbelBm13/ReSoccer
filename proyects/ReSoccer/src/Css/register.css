@@ -27,7 +27,7 @@
 .register-card{
 
     width: 500px;
-    min-height: 600px;
+    min-height: 650px;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
     
     background-color: white;
@@ -40,9 +40,8 @@
 }
 
 .register-card h1{
-    margin: 0;
+    margin-top: 0;
 }
-
 
 .register-form{
     width: 100%;
