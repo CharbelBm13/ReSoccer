@@ -11,12 +11,12 @@ export function LoginForm( {onSubmit}) {
     return (
         <form className="login-form" onSubmit={handleSubmit(onSubmit)}>
 
-                                <label htmlFor="email">Email</label>
+                                <label htmlFor="email">Correo Electrónico</label>
 
                                 <div className="input">
 
                                     {/* <div className="login-form-logo"><MdAlternateEmail style={{ width: '20px', height: 'auto',color: 'white'}}/></div> */}
-                                    <input id="email" placeholder="Correo Electrónico"  
+                                    <input id="email" placeholder="fnuwfbu@mail.com"  
                                     {...register("mail",{required:true,pattern:/^[^\s@]+@[^\s@]+\.[^\s@]+$/})}
                                     className={errors.mail ? "input-error" : ""}
                                     >   
@@ -33,7 +33,7 @@ export function LoginForm( {onSubmit}) {
                                 <div className="input">
 
                                    {/* <div className="login-form-logo"><RiLockPasswordLine style={{ width: '20px', height: 'auto', color:'white' }}/></div> */}
-                                   <input id="password" placeholder="Contraseña" {...register("pass", { required: true,min:8})}
+                                   <input id="password" type="password" placeholder="********" {...register("pass", { required: true,min:8})}
                                    className={errors.pass ? "input-error" : ""}
                                    ></input> 
 

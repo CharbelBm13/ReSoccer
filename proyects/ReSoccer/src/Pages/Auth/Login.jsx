@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 
 import {LoginForm} from "./components/LoginForm.jsx";
 
-import { CgProfile } from "react-icons/cg";
+//import { CgProfile } from "react-icons/cg";
+import { GiSoccerBall } from "react-icons/gi";
 
 
 import { useAuth } from "../../Context/useAuth.jsx";
@@ -28,16 +29,37 @@ export function Login(){
     
         <div className="page">
             <main className="login">
+
+                <div className="login-background">
+                    <div className="logo">
+                        <Link to="/" className="logo-link"><GiSoccerBall style={{ width: '40px', height: '40px',color: '#6EC1E4' }} />
+                        <h1>ReSoccer</h1></Link>
+                    </div>
+
+                    <div className="login-description"> 
+                        <h1>Realiza tu reserva de campo en un instante</h1>
+
+                        <p>Se partícipe de este gran proyecto para reservar tus campos de fútbol de una manera más rapida</p>
+                    </div>
+                </div>
                 <div className="login-content">
                        <div className="login-card">
 
-                            <h1>Login</h1>
+                        <div className="logo hidden">
+                            <Link to="/" className="logo-link"><GiSoccerBall style={{ width: '30px', height: '30px',color: '#22C55E' }} />
+                            <h2>ReSoccer</h2></Link>
+                        </div>
 
-                             <CgProfile style={{ width: '60px', height: '60px' }}/>
+                            <h1>Inicia Sesión</h1>
+
+                             <p style={{marginBottom: "2rem", color: "#64748b"}}>Accede a tu cuenta para poder reservar nuestros campos</p>
 
                             <LoginForm onSubmit={onSubmit}/>
 
-                        <Link to="/register">Registrate ahora</Link>
+                        <div className="login-end">
+                            <p>¿No tienes cuenta aún? </p>
+                            <Link to="/register" style={{color:"#22C55E",textDecoration:"none"}}>Registrate ahora</Link>
+                        </div>
 
                        </div>
                 </div>

@@ -1,26 +1,78 @@
 .login{
+
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    background-color: white;
+
+}
+
+
+.login-background{
     position: relative;
     background-image: url("../assets/football_field.jpg");
     background-size: cover;
     background-position: center;
+    width: 50%;
+
     display: flex;
+    flex-direction: column;
 }
 
-.login::before{
+.login-background::before{
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0, 0, 0, 0.75);
+}
+
+
+.login-background .logo {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    font-family: "Geist", system-ui, sans-serif;
+    justify-content: space-between;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    text-decoration: none;
+    color: white;
+}
+
+.logo-link h1 {
+    margin: 0;
+}
+
+.login-description{
+    position: relative;
+
+    padding: 40px;
+    color: white;
+    font-family: "Geist", system-ui, sans-serif;
+    z-index: 2;
+    margin-top: auto;
+}
+.login-description p{
+    color: #64748b;
+    font-size: 18px;
 }
 
 .login-content{
     color: black;
-    width: 100%;
+    width: 50%;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1;
+
+    font-family: "Geist", system-ui, sans-serif;
+    
 }
 
 .login-card{
@@ -28,8 +80,6 @@
     width: 500px;
     height: 450px;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-
-    gap:1rem;
 
     background-color: white;
     display: flex;
@@ -39,9 +89,15 @@
 
 }
 
-.login-card h1{
+.login-card h1,p{
     margin: 0;
+    text-align: center;
 }
+
+.login-card h1{
+    margin-bottom: 0.75rem;
+}
+
 
 
 .login-form{
@@ -50,15 +106,14 @@
     flex-direction: column;
     align-items: center;
 
-    gap:1rem;
 }
 
-.input{
-    width: 90%;
+.login-form .input{
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color:#22C55E;
+    margin-bottom: 1.5rem;
 
 }
 
@@ -70,29 +125,30 @@
 }
 
 .login-form input{
+
     width: 100%;
     padding: 0.5rem;
-    border-radius: 0px;
+    border-radius: 12px;
     font-size: 16px;
     outline: none
 }
 
-label{
-    width: 90%;
-    font-size: 20px;
+.login-form label{
+    width: 100%;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
 }
 
 .login-form input:focus{
 
-    border: 2px solid #6EC1E4;
+    border: 2.5px solid #22C55E;
 }
 
 
 .login-form button{
 
-    margin-top: 10px;
-
-    width: 90%;
+    width: 100%;
     border-radius: 8px;
     border: none;
     background-color: #22C55E;
@@ -110,6 +166,17 @@ label{
     opacity: 0.9;
 }
 
+.login-end{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.8rem;
+    gap: 0.3rem;
+}
+
+
+
 
 .login-form input.input-error {
     border: 2px solid red;
@@ -125,10 +192,29 @@ label{
     color: red;
     margin: 0;
     text-align: center;
-    width: 90%;
+    width: 100%;
 }
 
 
+.hidden{
+    display: none;
+}
+
+@media (max-width: 1050px){
+    .login-background{
+        display: none;
+    }
+    .login-content{ 
+        width: 100%;
+    }
+    .hidden{
+        display: block;
+    }
+    .logo h2{
+        color: black;
+        font-weight: 0;
+    }
+}
 @media (max-width: 768px) {
     .login-card{
         width: 400px;
