@@ -1,4 +1,5 @@
 import "../../Css/login.css";
+import "@fontsource/geist-sans";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
@@ -31,17 +32,18 @@ export function Login(){
             <main className="login">
 
                 <div className="login-background">
-                    <div className="logo">
-                        <Link to="/" className="logo-link"><GiSoccerBall style={{ width: '40px', height: '40px',color: '#6EC1E4' }} />
-                        <h1>ReSoccer</h1></Link>
-                    </div>
+                        <div className="logo">
+                            <Link to="/" className="logo-link"><GiSoccerBall style={{ width: '40px', height: '40px',color: '#6EC1E4' }} />
+                            <h2>ReSoccer</h2></Link>
+                        </div>
 
-                    <div className="login-description"> 
-                        <h1>Realiza tu reserva de campo en un instante</h1>
+                        <div className="login-description"> 
+                            <h1>Realiza tu reserva de campo en un instante</h1>
 
-                        <p>Se partícipe de este gran proyecto para reservar tus campos de fútbol de una manera más rapida</p>
-                    </div>
+                            <p>Se partícipe de este gran proyecto para reservar tus campos de fútbol de una manera más rapida</p>
+                        </div>
                 </div>
+
                 <div className="login-content">
                        <div className="login-card">
 
