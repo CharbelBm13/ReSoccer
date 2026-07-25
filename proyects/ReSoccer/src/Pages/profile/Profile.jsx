@@ -8,10 +8,9 @@ import { useNavigate } from "react-router-dom";
 
 import {getUsers} from "./services/getUsers.js";
 
-
-
-
 import "../../Css/profile.css";
+
+
 export function Profile() {
     
     const { user,token,logout } = useAuth();

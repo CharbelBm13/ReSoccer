@@ -2,6 +2,12 @@ import {useEffect, useState} from "react";
 import {getImages} from "./services/images.js";
 import {Header} from "../../components/Header.jsx";
 import {Footer} from "../../components/Footer.jsx";
+import {getFields} from "./services/getFields.js";
+
+import { GrMapLocation } from "react-icons/gr";
+import { RxPeople } from "react-icons/rx";
+import { TbClockHour9 } from "react-icons/tb";
+
 
 import "../../Css/home.css";
 //import {getImages} from "../backend/sections/images/images.service.js";
@@ -10,10 +16,15 @@ export function Home() {
 
     const [images, setImages] = useState([]);
     const [currentImage, setCurrentImage] = useState (0);
+    const [fields, setFields] = useState([]);
 
     
     useEffect(() => {
-         getImages().then(images => setImages(images)) 
+        getImages().then(images => setImages(images)) 
+    } , []) // Se ejecuta unicamente cada vez que se renderice el componente para asi obtener los datos de los campos.
+
+    useEffect(() => {
+         getFields().then(fields => setFields(fields)) 
     } , []) // Se ejecuta unicamente cada vez que se renderice el componente.
 
 
@@ -35,8 +46,8 @@ return (
     <Header />
 
     <main className="home">
-
-      <div className="home-images">
+      <section className="home-hero">
+        <div className="home-images">
 
         {images.map((image, index) => (
             <img
@@ -51,9 +62,38 @@ return (
 
       </div>
 
-       <div className="home-overlay"></div>
+       <div className="home-overlay">
+          <div className="home-description">
+            <p className="home-title">Reserva tu campo online 24/7</p>
+            <h1>Reserva tu campo de Futbol al instante</h1>
+            <p>Encuentra el campo que más se ajuste a tus necesidades, sin importar la hora o el día.</p>
+          </div>
+       </div>
+      </section>
+      
 
-      {/*<p style = {{width: "50%"}}>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consequatur consectetur atque ratione enim. Distinctio explicabo eligendi modi quae sunt. Dicta asperiores labore iusto magni quaerat quam recusandae dolor rerum molestiae? Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci similique at nihil fugiat reiciendis ut voluptatibus cumque quia expedita illo velit esse doloremque, repellendus deserunt in enim earum. Dolorem, ex!</p>*/}
+      <div className = "home-fields">
+        <h1>Campos Disponibles</h1>
+        <p>Nuestros campos de futbol están disponibles para ti.</p>
+        <div className="home-fields-container">
+          {fields.map((field) => (
+            <div key={field.id} className="home-field-card">
+              <img src={field.img_url} alt={field.name} />
+
+              <div className="home-field-card-title">
+                <h3>{field.name}</h3>
+                <p>{field.price}€/hora</p>
+              </div>
+              <div className="home-field-card-description">
+                <p className="logo"><GrMapLocation style={{ width: '20px', height: '20px',color: '#6EC1E4' }} /> {field.location}</p>
+                <p className="logo"><RxPeople style={{ width: '20px', height: '20px',color: '#6EC1E4' }} /> {field.players} jugadores</p>
+                <p className="logo"><TbClockHour9 style={{ width: '20px', height: '20px',color: '#6EC1E4' }} /> Reserva por horas</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </main>
 
     <Footer/>
