@@ -1,9 +1,17 @@
 //import { useAuth } from "../../../Context/useAuth.jsx";
-import { TbClockHour9 } from "react-icons/tb";
+//import { TbClockHour9 } from "react-icons/tb";
+
+import { useState,useEffect } from "react";
+import {getFields} from "../../home/services/getFields.js";
 
 export function ReservesTable() {
   
     //const {user} = useAuth()
+
+    const [selectedCell, setSelectedCell] = useState(null);
+    const [fields, setFields] = useState([]);
+    const [selectedField, setSelectedField] = useState(null);
+
     const todayDate = new Date();
 
     const tenDays = [];
@@ -11,68 +19,127 @@ export function ReservesTable() {
         "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00","21:00", "22:00"
     ];
 
+    useEffect(() => {
+        // Aquí puedes realizar cualquier acción que necesites cuando selectedCell cambie
+        console.log("Celda seleccionada:", selectedCell);
+
+    }, [selectedCell]);
+
+    useEffect(() => {
+         getFields().then(fields => setFields(fields)) 
+    } , [])
+
+
     for (let i = 0; i < 10; i++) {
         const date = new Date(todayDate);
         date.setDate(todayDate.getDate() + i);
+        const weekDay = date.toLocaleDateString("es-ES", { weekday: "short" });
+        const month = date.toLocaleDateString("es-ES", { month: "short" });
+
         tenDays.push({
-            date: date.toLocaleDateString('es-ES', {day: '2-digit' }),
-            weekDay: date.toLocaleDateString('es-ES', { weekday: 'short' })
+            date: date.toLocaleDateString("es-ES", { day: "2-digit" }),
+            weekDay: weekDay.charAt(0).toUpperCase() + weekDay.slice(1),
+            month: month.charAt(0).toUpperCase() + month.slice(1),
         });
     }
 
-    //console.log("Días de la semana:", tenDays); // Muestra los próximos 10 días de la semana con sus fechas correspondientes
-
     return (
-    
-    <div className="relative overflow-x-auto rounded-lg border box-shadow p-px">
-            <div className=" px-6 py-4">
-               <div className="flex items-center gap-3">
-                <h2 className="text-xl font-semibold text-gray-900">
-                Usuarios
-                </h2>
-    
-                <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
-                </span>
-            </div>
-            </div>
-      <table className="min-w-max text-sm text-left text-gray-600 border-collapse">
-        <thead className="  text-gray-700">
-          <tr>
-            <th className="px-8 py-4 font-semibold logo"><TbClockHour9 style={{color: '#6EC1E4'}} />Hora</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[0].date} {tenDays[0].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[1].date} {tenDays[1].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[2].date} {tenDays[2].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[3].date} {tenDays[3].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[4].date} {tenDays[4].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[5].date} {tenDays[5].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[6].date} {tenDays[6].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[7].date} {tenDays[7].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[8].date} {tenDays[8].weekDay}</th>
-            <th className="px-8 py-4 font-semibold">{tenDays[9].date} {tenDays[9].weekDay}</th>
-          </tr>
-        </thead>
-    
-        <tbody className=" divide-y divide-gray-200">
-            {hours.map((hour) => (
-                <tr
-                key={hour}
-                className="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+    <div>
+        <div className="header-reserves"> 
+            <div className="select-fields">
+                <label htmlFor="field-select">Selecciona un campo:</label>
+                <select className ="select max-w-sm appearance-none"
+                    id="field-select"
+                    value={selectedField ? selectedField.name : ""}
+                    onChange={(e) => {
+                        const fieldName = e.target.value;
+                        const field = fields.find((f) => f.name === fieldName);
+                        setSelectedField(field);
+                    }}
                 >
-                <td className="table-cell px-8 py-5">
-                    {hour}
-                </td>
+                    {fields.map((field) => (
+                        <option key={field.field_id} value={field.name}>
+                            {field.name}
+                        </option>
+                    ))}
+                </select>
+            </div>
 
-                {tenDays.map((day) => (
-                    <td key={`${day.date}-${hour}`} className="table-cell px-8 py-5">
-                    {/* Aquí irán las reservas */}
-                    </td>
-                ))}
+            <div className="header-legend">
+                <p>🟢 Disponible </p>
+                <p>🔴 Ocupado </p>
+                <p>🔵 Seleccionado </p>
+            </div>
+        </div>
+        
+        <div className="relative overflow-x-auto rounded-2xl border box-shadow p-px">
+            <table className="min-w-max text-sm text-left text-gray-600 border-collapse">
+                <thead className="  text-gray-700">
+                <tr>
+                    <th className="px-8  font-semibold">
+                        
+                    </th>
+                    <th className="px-8  font-semibold">
+                        <div className="flex h-24 flex-col items-center justify-center">
+                            <span>{tenDays[0].weekDay}</span> 
+                            <p>{tenDays[0].date}</p> 
+                            <span>{tenDays[0].month}</span>
+                        </div>
+                    </th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[1].weekDay}</span> <p>{tenDays[1].date}</p> <span>{tenDays[1].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[2].weekDay}</span> <p>{tenDays[2].date}</p> <span>{tenDays[2].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[3].weekDay}</span> <p>{tenDays[3].date}</p> <span>{tenDays[3].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[4].weekDay}</span> <p>{tenDays[4].date}</p> <span>{tenDays[4].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[5].weekDay}</span> <p>{tenDays[5].date}</p> <span>{tenDays[5].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[6].weekDay}</span> <p>{tenDays[6].date}</p> <span>{tenDays[6].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[7].weekDay}</span> <p>{tenDays[7].date}</p> <span>{tenDays[7].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[8].weekDay}</span> <p>{tenDays[8].date}</p> <span>{tenDays[8].month}</span></div></th>
+                    <th className="px-8  font-semibold"><div className="flex h-24 flex-col items-center justify-center"><span>{tenDays[9].weekDay}</span> <p>{tenDays[9].date}</p> <span>{tenDays[9].month}</span></div></th>
                 </tr>
-            ))}
-        </tbody>
-      </table>
-      
+                </thead>
+            
+                <tbody className=" divide-y divide-gray-200">
+                    {hours.map((hour) => (
+                        <tr
+                        key={hour}
+                        className="border-b border-gray-200 hover:bg-gray-50 transition-colors"
+                        >
+                        <td className="table-cell px-8 py-5">
+                            {hour}
+                        </td>
+
+                        {tenDays.map((day) => (
+                            <td key={`${day.date}-${hour}`} className="table-cell px-8 py-5">
+                                <button
+                                    className={`reserve-button ${selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "button-selected": "button-not-selected"}`}
+                                    onClick={() => setSelectedCell({day, hour})}
+                                >{selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "✓" : "Libre"}</button>
+                            </td>
+                        ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+         <div className="relative overflow-x-auto rounded-2xl border box-shadow p-px reserve-data">
+            <div className="reserve-data-content">
+                
+                <div className="selected-cell-info">
+                    {selectedCell ? (
+                        <p>{selectedField?.name}: {selectedCell.day.weekDay} {selectedCell.day.date} {selectedCell.day.month} a las {selectedCell.hour}</p>
+                    ) : (
+                        <p>No has seleccionado ninguna celda</p>
+                    )}
+                </div>
+                <button className={`confirm-button ${selectedCell ? "": "disabled"}`}>Confirmar Reserva</button>
+            </div>
+           
+         </div>
     </div>
+    
+
+    
             )
     
 }
