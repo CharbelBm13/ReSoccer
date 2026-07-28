@@ -1,16 +1,21 @@
-//import { useAuth } from "../../../Context/useAuth.jsx";
-//import { TbClockHour9 } from "react-icons/tb";
+import { useAuth } from "../../../Context/useAuth.jsx";
+//import { TbClockHour9 } from "react-icons/tb"
+
+import Swal from "sweetalert2"; //libreria simple para un mensaje de alerta cunaod se quiera eliminar a un usuario
 
 import { useState,useEffect } from "react";
 import {getFields} from "../../home/services/getFields.js";
+import {enviarReserva} from "../services/enviarReserva.js";
+import {obtenerReservas} from "../services/obtenerReservas.js";
 
 export function ReservesTable() {
   
-    //const {user} = useAuth()
+    const {token} = useAuth()
 
     const [selectedCell, setSelectedCell] = useState(null);
     const [fields, setFields] = useState([]);
     const [selectedField, setSelectedField] = useState(null);
+    const [reservas, setReservas] = useState([]);
 
     const todayDate = new Date();
 
@@ -26,9 +31,20 @@ export function ReservesTable() {
     }, [selectedCell]);
 
     useEffect(() => {
-         getFields().then(fields => setFields(fields)) 
-    } , [])
+        getFields().then(data => {
+            setFields(data);
+            if (data.length > 0) {
+                setSelectedField(data[0]);
+            }
+        });
+    }, []);
 
+    useEffect(() => {
+            obtenerReservas().then(data => {
+            setReservas(data);
+        });
+        
+    }, []);
 
     for (let i = 0; i < 10; i++) {
         const date = new Date(todayDate);
@@ -43,6 +59,39 @@ export function ReservesTable() {
         });
     }
 
+
+    function handleConfirmReservation({field_id, date, hour}) {
+        const fullDate = `${date.date}${date.month}`;
+        const reserva = {
+            field_id,
+            date: fullDate,
+            hour
+        };
+
+          Swal.fire({
+            title: "¿Estás seguro de confirmar la reserva?",
+            showCancelButton: true,
+            icon: "warning",
+            confirmButtonText: "Si",
+            cancelButtonText: `No`
+          }).then((result)=>{
+            if (result.isConfirmed){
+               
+            enviarReserva(reserva,token).then(()=>{
+
+                Swal.fire({
+                  title: "¡Reserva confirmada!",
+                  text: "La reserva ha sido confirmada correctamente.",
+                  icon: "success"
+                });
+              })
+            }
+          });
+       
+      }
+
+     
+
     return (
     <div>
         <div className="header-reserves"> 
@@ -50,11 +99,12 @@ export function ReservesTable() {
                 <label htmlFor="field-select">Selecciona un campo:</label>
                 <select className ="select max-w-sm appearance-none"
                     id="field-select"
-                    value={selectedField ? selectedField.name : ""}
+                    value={selectedField?.name || ""}
                     onChange={(e) => {
                         const fieldName = e.target.value;
                         const field = fields.find((f) => f.name === fieldName);
                         setSelectedField(field);
+                        setSelectedCell(null); // Reinicia la celda seleccionada cuando se cambia el campo
                     }}
                 >
                     {fields.map((field) => (
@@ -107,15 +157,27 @@ export function ReservesTable() {
                         <td className="table-cell px-8 py-5">
                             {hour}
                         </td>
+                        {tenDays.map((day) => {
 
-                        {tenDays.map((day) => (
-                            <td key={`${day.date}-${hour}`} className="table-cell px-8 py-5">
-                                <button
-                                    className={`reserve-button ${selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "button-selected": "button-not-selected"}`}
-                                    onClick={() => setSelectedCell({day, hour})}
-                                >{selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "✓" : "Libre"}</button>
-                            </td>
-                        ))}
+                            const fullDate = `${day.date}${day.month}`;
+
+                            const ocupada = reservas.some(
+                                reserva =>
+                                    reserva.date === fullDate &&
+                                    reserva.hour === hour &&
+                                    reserva.field_id === selectedField?.field_id
+                            );
+                            return (
+                                <td key={`${day.date}-${hour}`} className="table-cell px-8 py-5">
+                                    <button
+                                        disabled={ocupada}
+                                        className={`reserve-button ${ocupada ? "button-occupied " : selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "button-selected": "button-not-selected"}`}
+                                        onClick={() => setSelectedCell({day, hour})}
+                                    >{ocupada ? "Reservado" : selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "✓" : "Libre"}</button>
+                                </td>
+                            );
+                        })}
+                        
                         </tr>
                     ))}
                 </tbody>
@@ -132,7 +194,7 @@ export function ReservesTable() {
                         <p>No has seleccionado ninguna celda</p>
                     )}
                 </div>
-                <button className={`confirm-button ${selectedCell ? "": "disabled"}`}>Confirmar Reserva</button>
+                <button className={`confirm-button ${selectedCell ? "": "disabled"}`} onClick={() => handleConfirmReservation({field_id: selectedField?.field_id, date: selectedCell?.day, hour: selectedCell?.hour})} >Confirmar Reserva</button>
             </div>
            
          </div>
@@ -140,6 +202,6 @@ export function ReservesTable() {
     
 
     
-            )
-    
+    )
+        
 }

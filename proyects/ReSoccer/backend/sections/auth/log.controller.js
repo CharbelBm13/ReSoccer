@@ -10,11 +10,12 @@ export function login(req, res) {
         .then(results => 
         {
             const token = 
-            jwt.sign({ id: results.id, 
+            jwt.sign({ 
                 email: results.email, 
-                role: results.role }
+                role: results.role,
+                user_id: results.user_id
+            }
                 , SECRET, { expiresIn: "1h" });
-
 
             res.json({ token, user: results })})
 

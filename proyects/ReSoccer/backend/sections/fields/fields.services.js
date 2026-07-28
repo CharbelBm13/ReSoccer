@@ -7,7 +7,6 @@ export function getFields(){
                 console.log("ERROR QUERY:", err);
                 reject(err);
             }
-            console.log("RESULTADOS:", results);
             resolve(results);
         }
         );

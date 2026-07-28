@@ -120,7 +120,11 @@
     background-color: #2ec449; /* Darker gray on hover */
     color: white; /* White text on hover */
 }
-
+.button-occupied {
+    background-color: #f87171; /* Red background */
+    color: white; /* White text */
+    cursor: not-allowed !important; /* Change cursor to indicate disabled state */
+}
 .reserve-data {
     display: flex;
     justify-content: center;
