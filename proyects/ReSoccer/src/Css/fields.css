@@ -1,0 +1,121 @@
+.fields{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    padding-bottom: 5rem;
+}
+
+
+.fields-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 1200px;
+    padding-top: 5rem;
+}
+
+.field-card{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    padding: 1rem;
+    align-items: center;
+    gap: 2rem;
+    height: 450px;
+}
+
+.field-card.reverse{
+    flex-direction: row-reverse;
+}
+
+.field-image{
+
+    height: 100%;
+
+}
+
+
+.field-image img{
+    max-width: 550px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 17px;
+    box-shadow: 0 0px 7px rgba(0, 0, 0, 0.45);
+}
+
+.field-info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+
+}
+
+.field-info > p{
+    font-size: 1.2rem;
+    color: #64748b;
+    text-align: center;
+    font-weight: 400;
+    text-align: left;
+
+   font-family: "Geist", system-ui, sans-serif;
+}
+
+.field-info h1,h3{
+    margin: 0;
+    color: #1E293B;
+}
+
+.field-info h3{
+
+    color: #6EC1E4;
+    font-weight: 500;
+    text-transform: uppercase;
+
+}
+
+.field-reserve{
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    align-items: center;
+    flex-direction: row;
+    width: 100%;
+    color: #1E293B;
+    font-weight: 400;
+
+    margin-top: 1rem;
+}
+
+.field-reserve .price{
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #22C55E;
+}
+
+.field-reserve .price-unit{
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #64748b;
+    margin-left: 0.2rem;
+}
+
+.field-reserve .reserve-button{
+     border-radius: 12px;
+    border: none;
+    background-color: #22C55E;
+    color: white;
+    opacity: 1;
+    font-size: 1rem;
+    padding: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease;
+}

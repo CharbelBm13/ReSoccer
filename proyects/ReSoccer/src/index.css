@@ -12,6 +12,7 @@ html, body {
     padding: 0;
     background: white;
     /*overflow-x: hidden;*/
+    font-family: "Geist", system-ui, sans-serif !important;
 }
 
 
