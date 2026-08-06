@@ -98,6 +98,7 @@
 
 .login-card h1{
     margin-bottom: 0.5rem;
+    color: #1f2937;
 }
 
 
@@ -219,13 +220,29 @@
     .hidden{
         display: block;
     }
-    .logo h2{
-        color: black;
-        font-weight: 0;
+    .login-card .logo {
+       margin-bottom: 2rem;
     }
 }
 @media (max-width: 768px) {
+    .login{
+        background: white;
+    }
     .login-card{
-        width: 400px;
+        width:100%;
+        background-color: transparent;
+        box-shadow: none;
+    }
+    .input{
+        background-color: transparent;
+        
+    }
+    .input input{
+        border-radius: 0;
+        padding: 0.75rem;
+        font-size: 18px;
+    }
+    .login-form label{
+        font-size: 16px;
     }
 }

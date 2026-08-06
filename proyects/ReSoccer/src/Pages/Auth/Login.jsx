@@ -48,8 +48,8 @@ export function Login(){
                        <div className="login-card">
 
                         <div className="logo hidden">
-                            <Link to="/" className="logo-link"><GiSoccerBall style={{ width: '30px', height: '30px',color: '#22C55E' }} />
-                            <h2>ReSoccer</h2></Link>
+                            <Link to="/" className="logo-link"><GiSoccerBall style={{ width: '70px', height: '70px',color: '#22C55E' }} />
+                            </Link>
                         </div>
 
                             <h1>Inicia Sesión</h1>
