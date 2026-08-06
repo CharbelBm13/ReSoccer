@@ -3,7 +3,7 @@
 export function eliminarUsuario(id,token ){
 
   
-            return fetch(`http://localhost:3000/users/${id}`,{
+            return fetch(`http://192.168.0.22:3000/users/${id}`,{
                 method : "DELETE",
                 headers:{
                     "Content-Type": "application/json",

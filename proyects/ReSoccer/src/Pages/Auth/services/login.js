@@ -3,7 +3,7 @@
 
 export function loguear(data) {
 
-    return fetch("http://localhost:3000/auth/login",{
+    return fetch("http://192.168.0.22:3000/auth/login",{
             method : "POST",
             headers:{   
                 "Content-Type": "application/json"

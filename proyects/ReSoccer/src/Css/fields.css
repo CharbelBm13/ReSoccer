@@ -119,3 +119,26 @@
 
     transition: transform 0.3s ease;
 }
+
+@media (max-width: 1000px) {
+    .field-card{
+        flex-direction: column;
+        height: auto;
+    }
+
+    .field-image img{
+        max-width: 100%;
+        height: auto;
+    }
+
+    .field-card.reverse{
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .field-image img{
+        height: 300px;
+    }
+}

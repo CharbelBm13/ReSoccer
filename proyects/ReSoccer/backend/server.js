@@ -9,6 +9,8 @@ import deleteUsersRoutes from "./sections/users/delete-users.routes.js"
 import fieldsRoutes from "./sections/fields/fields.routes.js";
 import reservesRoutes from "./sections/reserves/reserves.routes.js";
 import getReservesRoutes from "./sections/reserves/get-reserves.routes.js";
+import uniqueReservesRoutes from "./sections/reserves/unique-reserves.routes.js";
+import deleteReserveRoutes from "./sections/reserves/delete-reserve.routes.js";
 
 import dotenv from "dotenv";
 
@@ -29,6 +31,8 @@ app.use ("/users", deleteUsersRoutes);
 app.use("/fields", fieldsRoutes);
 app.use("/reserves", reservesRoutes);
 app.use("/reserves", getReservesRoutes);
+app.use("/reserves", uniqueReservesRoutes);
+app.use("/reserves", deleteReserveRoutes);
 
 
 app.listen(3000, "0.0.0.0", () => {

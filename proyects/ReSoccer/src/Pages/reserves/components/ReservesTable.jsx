@@ -8,13 +8,19 @@ import {getFields} from "../../home/services/getFields.js";
 import {enviarReserva} from "../services/enviarReserva.js";
 import {obtenerReservas} from "../services/obtenerReservas.js";
 
+import { useLocation } from "react-router-dom";
+
+
 export function ReservesTable() {
   
     const {token} = useAuth()
+    const { state } = useLocation();
+    console.log("Estado recibido en ReservesTable:", state);
+
 
     const [selectedCell, setSelectedCell] = useState(null);
     const [fields, setFields] = useState([]);
-    const [selectedField, setSelectedField] = useState(null);
+    const [selectedField, setSelectedField] = useState(state?.fields|| null);
     const [reservas, setReservas] = useState([]);
 
     const todayDate = new Date();
@@ -33,7 +39,7 @@ export function ReservesTable() {
     useEffect(() => {
         getFields().then(data => {
             setFields(data);
-            if (data.length > 0) {
+            if (!selectedField && data.length > 0) {
                 setSelectedField(data[0]);
             }
         });
@@ -53,6 +59,7 @@ export function ReservesTable() {
         const month = date.toLocaleDateString("es-ES", { month: "short" });
 
         tenDays.push({
+            fullDate: new Date(date),
             date: date.toLocaleDateString("es-ES", { day: "2-digit" }),
             weekDay: weekDay.charAt(0).toUpperCase() + weekDay.slice(1),
             month: month.charAt(0).toUpperCase() + month.slice(1),
@@ -61,10 +68,10 @@ export function ReservesTable() {
 
 
     function handleConfirmReservation({field_id, date, hour}) {
-        const fullDate = `${date.date}${date.month}`;
+        const fullDate = date.fullDate;
         const reserva = {
             field_id,
-            date: fullDate,
+            date: fullDate.toISOString().split("T")[0],
             hour
         };
 
@@ -83,6 +90,11 @@ export function ReservesTable() {
                   title: "¡Reserva confirmada!",
                   text: "La reserva ha sido confirmada correctamente.",
                   icon: "success"
+                });
+                // Actualizar la lista de reservas después de confirmar
+                obtenerReservas().then(data => {
+                    setReservas(data);
+                    setSelectedCell(null); // Reinicia la celda seleccionada después de confirmar la reserva
                 });
               })
             }
@@ -159,7 +171,7 @@ export function ReservesTable() {
                         </td>
                         {tenDays.map((day) => {
 
-                            const fullDate = `${day.date}${day.month}`;
+                            const fullDate = day.fullDate.toISOString().split("T")[0];
 
                             const ocupada = reservas.some(
                                 reserva =>
