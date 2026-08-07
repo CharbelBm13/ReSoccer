@@ -3,6 +3,8 @@ import {useEffect, useState} from "react";
 import { useNavigate } from "react-router-dom";
 import { reservasUnicas } from "../services/reservasUnicas.js";
 import { getFields } from "../../home/services/getFields.js";
+import { reservasUnicasDueño } from "../services/reservasUnicasDueño.js";
+
 
 
 const fecha = new Date();
@@ -13,6 +15,8 @@ export function useProfileData() {
     const { user, token, logout } = useAuth();
     const [proximasReservas, setProximasReservas] = useState([]);
     const [pasadasReservas, setPasadasReservas] = useState([]);
+    const[reservasProximasDueño, setReservasProximasDueño] = useState([]);
+    const[reservasPasadasDueño, setReservasPasadasDueño] = useState([]);
     const [fields, setFields] = useState([]);
     const navigate = useNavigate();
 
@@ -21,7 +25,7 @@ export function useProfileData() {
             getFields().then(fields => setFields(fields))
         }, []); 
     
-        useEffect(() => {
+    useEffect(() => {
             reservasUnicas(user.user_id, token).then(reservas => 
                 {
                     const proximas = reservas
@@ -38,13 +42,40 @@ export function useProfileData() {
                     navigate("/");
                 }
             });
-        }, []);
+    }, []);
+
+    useEffect(() => {
+        reservasUnicasDueño(token).then(reservas => {
+            if (reservas.length === 0) {
+                console.log("No hay reservas");
+            } else {
+                console.log("Hay", reservas.length, "reservas");
+            }
+            const proximas = reservas.filter(reserva => reserva.date >= fechaActual);
+
+            const pasadas = reservas.filter(reserva => reserva.date < fechaActual);
+            setReservasProximasDueño(proximas);
+            setReservasPasadasDueño(pasadas);
+        })
+        .catch(err => {
+            if (err.message === "Unauthorized") {
+                logout();
+                navigate("/");
+            }
+        });
+    }, []);
+
+
 
     return {
         proximasReservas,
         setProximasReservas,
         pasadasReservas,
         setPasadasReservas,
-        fields
+        fields,
+        reservasProximasDueño,
+        setReservasProximasDueño,
+        reservasPasadasDueño,
+        setReservasPasadasDueño
     };
 }

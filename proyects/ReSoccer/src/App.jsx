@@ -10,6 +10,7 @@ import { Edit } from "./Pages/profile/Edit.jsx";
 import { AuthProvider } from "./Context/AuthProvider.jsx";
 
 function App() {
+
   return (
     <AuthProvider>
       <Routes>

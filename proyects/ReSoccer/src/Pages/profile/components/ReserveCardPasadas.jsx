@@ -3,13 +3,13 @@ import { GrMapLocation } from "react-icons/gr";
 import { TbClockHour9 } from "react-icons/tb";
 import { CiCalendarDate } from "react-icons/ci";
 
-
+import {useAuth} from "../../../Context/useAuth.jsx";
 
 import { useNavigate } from "react-router-dom";
 
 export function ReserveCardPasadas({ reserva, field }) {
     const teams = field.players / 2;
-
+    const { user } = useAuth();
 
     const navigate = useNavigate();
     function handleField(fields){
@@ -38,7 +38,9 @@ export function ReserveCardPasadas({ reserva, field }) {
     
                             <div className="reserves-card-footer">
                                 <p> {field.price}€</p>
-                                <button className="reserve-button logo" onClick={() => handleField(field)}> Volver a Reservar</button> 
+                                <button className={`reserve-button logo ${user.role === 2 ? "button-occupied" : ""}`} onClick={() => handleField(field)}
+                                    disabled={user.role === 2}
+                                    > Volver a Reservar</button> 
     
                             </div>
                                                 
