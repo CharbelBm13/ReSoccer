@@ -1,4 +1,5 @@
 import db from "../../config/db.js";
+import sendEmail from "../../email_services.js";
 
 export async function createReserve(data){
 
@@ -7,29 +8,45 @@ export async function createReserve(data){
         field_id,
         user_id,
         date,
-        hour
+        hour,
+        email
     }  = data
 
 
     const sql = `INSERT INTO reservas( field_id, user_id, date, hour) 
     VALUES (?,?,?,?) `
-
+    const OwnerSql = `SELECT users.email FROM users INNER JOIN campos ON users.user_id = campos.user_id WHERE campos.field_id = ?`
+    console.log("1. Datos recibidos:", data);
 
     return new Promise((resolve, reject) => {
-        console.log(field_id, user_id, date, hour);
         db.query(sql,[
             field_id,
             user_id,
             date,
-            hour
+            hour,
+            email
         ], (err, results) => {
             if (err) {
                 console.log("ERROR QUERY:", err);
                 reject(err);
             }
-            resolve(results);
-        }
-        );
+            db.query(OwnerSql, [field_id], async (err, ownerResults) => {
+                if (err) {
+                    console.log("ERROR QUERY:", err);
+                    reject(err);
+                }
+                const ownerEmail = ownerResults[0].email;
+
+                try{
+                    await sendEmail(email, "Reserva confirmada", `Su reserva para el campo con ID ${field_id} el día ${date} a las ${hour} ha sido confirmada.`);
+                    await sendEmail(ownerEmail, "Nueva reserva", `Se ha realizado una nueva reserva para el campo con ID ${field_id} el día ${date} a las ${hour}.`);
+                } catch (error) {
+                    console.log("ERROR SENDING EMAIL:", error);
+                }
+
+                resolve(results);
+            });
 
     });
+});
 }

@@ -14,8 +14,7 @@ import { useLocation } from "react-router-dom";
 export function ReservesTable() {
   
     const {token} = useAuth()
-    const { state } = useLocation();
-    console.log("Estado recibido en ReservesTable:", state);
+    const { state } = useLocation(); // Obtener el estado pasado desde la página anterior, para asi saber que campo se selecciono y asi mostrarlo en la tabla de reservas
 
 
     const [selectedCell, setSelectedCell] = useState(null);

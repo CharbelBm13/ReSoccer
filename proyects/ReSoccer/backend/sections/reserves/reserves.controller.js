@@ -5,7 +5,8 @@ export function reserveController (req, res) {
 
     const data = {
         ...req.body,
-        user_id: req.user.user_id
+        user_id: req.user.user_id,
+        email: req.user.email
     };
 
     createReserve(data)
