@@ -7,7 +7,7 @@ export function insertar({ repass, ...data }){
         return;
     }
 
-            return fetch("http://192.168.0.22:3000/auth/register",{
+            return fetch("http://192.168.0.17:3000/auth/register",{
                 method : "POST",
                 headers:{
                     "Content-Type": "application/json"

@@ -1,6 +1,7 @@
 import {Header} from "../../components/Header.jsx";
 import {Footer} from "../../components/Footer.jsx";
 import {getFields} from "../home/services/getFields.js";
+import { useNavigate } from "react-router-dom";
 
 import { GrMapLocation } from "react-icons/gr";
 import { RxPeople } from "react-icons/rx";
@@ -9,8 +10,10 @@ import "../../Css/fields.css";
 
 import {useEffect, useState} from "react";
 
+
 export function Fields() {
 
+    const navigate = useNavigate();
     const [fields, setFields] = useState([]);
 
     useEffect(() => {
@@ -18,6 +21,12 @@ export function Fields() {
             setFields(data);
         });
     }, []);
+
+    function handleField(fields){
+        navigate("/reserves",{
+            state: {fields}
+        })
+    }
 
 return (
     <div className="page">
@@ -45,7 +54,7 @@ return (
 
                                 <div className="field-reserve">
                                     <p className="price">{field.price}€<span className="price-unit">/hora</span></p>
-                                    <button className="reserve-button">Reservar Campo</button>
+                                    <button className="reserve-button" onClick={() => handleField(field)}>Reservar Campo</button>
                                 </div>
                             </div>
                             

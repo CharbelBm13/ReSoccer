@@ -3,7 +3,7 @@
 export function enviarReserva(reserva,token){
 
   
-            return fetch(`http://192.168.0.22:3000/reserves`,{
+            return fetch(`http://192.168.0.17:3000/reserves`,{
                 method : "POST",
                 headers:{
                     "Content-Type": "application/json",
