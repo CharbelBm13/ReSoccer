@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { reservasUnicas } from "../services/reservasUnicas.js";
 import { getFields } from "../../home/services/getFields.js";
 import { reservasUnicasDueño } from "../services/reservasUnicasDueño.js";
+import { obtenerReservas } from "../../reserves/services/obtenerReservas.js";
 
 
 
@@ -17,6 +18,8 @@ export function useProfileData() {
     const [pasadasReservas, setPasadasReservas] = useState([]);
     const[reservasProximasDueño, setReservasProximasDueño] = useState([]);
     const[reservasPasadasDueño, setReservasPasadasDueño] = useState([]);
+    const [proximasReservasTotales, setProximasReservasTotales] = useState([]);
+    const [pasadasReservasTotales, setPasadasReservasTotales] = useState([]);
     const [fields, setFields] = useState([]);
     const navigate = useNavigate();
 
@@ -65,6 +68,21 @@ export function useProfileData() {
         });
     }, []);
 
+    useEffect(() => {
+        obtenerReservas().then(reservas => {
+            const proximas = reservas.filter(reserva => reserva.date >= fechaActual);
+            const pasadas = reservas.filter(reserva => reserva.date < fechaActual);
+            setProximasReservasTotales(proximas);
+            setPasadasReservasTotales(pasadas);
+        })
+        .catch(err => {
+            if (err.message === "Unauthorized") {
+                logout();
+                navigate("/");
+            }
+        });
+    }, []);
+
 
 
     return {
@@ -76,6 +94,10 @@ export function useProfileData() {
         reservasProximasDueño,
         setReservasProximasDueño,
         reservasPasadasDueño,
-        setReservasPasadasDueño
+        setReservasPasadasDueño,
+        proximasReservasTotales,
+        setProximasReservasTotales,
+        pasadasReservasTotales,
+        setPasadasReservasTotales
     };
 }

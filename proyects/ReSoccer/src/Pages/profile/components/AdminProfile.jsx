@@ -9,12 +9,15 @@ import { useNavigate } from "react-router-dom";
 import { Header } from "../../../components/Header.jsx";
 import { Footer } from "../../../components/Footer.jsx";
 import { ListOfUsers } from "./ListOfUsers.jsx";
+import { HeaderProfile } from "./HeaderProfile.jsx";
+import { useProfileData } from "../hooks/useProfileData.jsx";
 
 export function AdminProfile() {
     
     const { token, logout } = useAuth();
     const [usuarios, setUsuarios] = useState([]);
     const navigate = useNavigate();
+    const { proximasReservasTotales, pasadasReservasTotales } = useProfileData();
 
     useEffect(() => {
             getUsers(token).then(users => setUsuarios(users)).catch(err => {
@@ -30,8 +33,10 @@ export function AdminProfile() {
     return (
                 <div className="page">
                     <Header />
+                   
                     <main className="profile">
-                        <h1>Bienvenido Administrador</h1>
+
+                         <HeaderProfile reservasProximas={proximasReservasTotales} reservasPasadas={pasadasReservasTotales} />
                        <ListOfUsers users={usuarios} setUsuarios={setUsuarios}/>
                     </main>
                     <Footer/>
