@@ -25,15 +25,22 @@ export function ReservesTable() {
     const todayDate = new Date();
 
     const tenDays = [];
-    const hours = [
-        "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00","21:00", "22:00"
-    ];
+    const hours = selectedField ? fieldsHours(selectedField.hora_ini, selectedField.hora_fin) : []; // Crear el array de las horas concreto de cada campo, del seleccionado en concreto y si no hay ninguno (que por norma general siempre hay 1), pues tener un array vacio
 
-    useEffect(() => {
-        // Aquí puedes realizar cualquier acción que necesites cuando selectedCell cambie
-        console.log("Celda seleccionada:", selectedCell);
+    function fieldsHours(begin, end){
+        const hours = []
 
-    }, [selectedCell]);
+        const startHour = parseInt(begin.split(":")[0]); // Se hace para que se pueda hacer uso de las horas dentro del for, ya que de la base de datos viene como 08:00 y para poder usarlo debe ser un entero
+        const endHour = parseInt(end.split(":")[0]);
+
+        for (let i = startHour; i <= endHour; i++) {
+            const hour = i.toString().padStart(2, "0") + ":00"; // esto es para volverlo a hacer string y el padStart para añadir caracteres al incioo de la cadena en caso de que no llegue al minimo que se le impone y en caso de no llegar, ponerle un 0
+            hours.push(hour);
+        }
+
+        return hours;
+
+    }
 
     useEffect(() => {
         getFields().then(data => {
