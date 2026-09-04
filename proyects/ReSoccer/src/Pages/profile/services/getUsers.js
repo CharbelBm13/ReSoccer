@@ -13,7 +13,6 @@ export function getUsers(token) {
             return res.json();
         })
         .then(data => {
-            console.log("DATA:", data);
             return data;
         })
 

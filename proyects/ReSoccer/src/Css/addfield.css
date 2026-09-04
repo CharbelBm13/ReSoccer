@@ -1,0 +1,125 @@
+.add-field{
+
+    width: 1000px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.45);
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 1.5rem;
+}
+
+.add-field-form{
+    width: 95%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+}
+
+.add-field-form .input{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.add-field-form-logo{
+    width: 7.5%;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.add-field-form input{
+
+    width: 90%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    border: 1px solid #d1d5db;
+}
+
+.add-field-form > .input > select{
+    width: 90%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    border: 1px solid #d1d5db;
+    text-align: left;
+}
+
+.add-field-form label{
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    text-align: left;
+}
+
+.add-field-form input:focus{
+
+    border: 2.5px solid #22C55E;
+}
+
+
+.add-field-form button{
+
+    width: 100%;
+    border-radius: 8px;
+    border: none;
+    background-color: #22C55E;
+    color: white;
+    opacity: 1;
+    font-size: 20px;
+    padding: 0.5rem;
+    font-weight: bold;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+    grid-column: 1 / -1;
+
+    transition: transform 0.3s ease;
+}
+
+.add-field-form > button:hover{
+    opacity: 0.9;
+}
+
+
+.add-field-form > .input > #description{
+    
+    width: 90%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    border: 1px solid #d1d5db;
+    text-align: left;
+    grid-column: 1 / -1;
+}
+
+
+.hidden{
+    display: none;
+}
+
+.add-field-card .logo{
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 1020px){
+    .add-field{
+        width: 100%
+    }
+}
+
+@media (max-width: 768px) {
+    .add-field-form{
+        display: flex;
+        flex-direction: column;
+
+    }
+}
