@@ -294,6 +294,152 @@
 
 }
 
+/* CAMPOS DE LOS PROPIETARIOS */
+
+.profile-buttons-container{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.owner-fields-container{
+    display: flex;
+    flex-direction: column;
+    width: 1200px;
+}
+.owner-fields-header > h1{
+    text-align: left;
+    color: #1E293B;
+    margin: 0;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.owner-fields-header >  p {
+    font-size: 1.0rem;
+    color: #64748b;
+    font-weight: 450;
+    text-align: left;
+    margin-bottom: 1.25rem;
+}
+.owner-fields-header > hr{
+    border: none;
+    border-top: 2px solid #e2e8f0a7;
+    margin-bottom: 1.25rem;
+}
+
+.owner-fields-list{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-self: center;
+}
+
+.owner-field-card{
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
+}
+.owner-field-card > img{
+    max-width: 550px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.owner-field-card-body{
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    align-items: flex-start;
+}
+
+.owner-field-card-body > h3{
+
+    color: #6EC1E4;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.owner-field-card-body > h2{
+    color: #1E293B;
+    font-weight: 700;
+    margin: 0.5rem 0 0 0;
+}
+
+.owner-field-card-body  p{
+    font-size: 1.0rem;
+    color: #64748b;
+    font-weight: 450;
+    text-align: left;
+    margin-bottom: 1.25rem;
+}
+
+.owner-field-card-description{
+    margin-top: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-line;
+}
+
+.owner-field-card-details{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: left;
+    width: 75%;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+}
+.owner-field-card-details > p{
+    color: #1E293B;
+}
+
+.owner-field-card-details > .logo{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.owner-field-card hr{
+    width: 100%;
+    border: none;
+    border-top: 2px solid #e2e8f0a7;
+}
+
+.owner-field-card > button{
+    background-color: #22C55E;
+    align-self: center;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem;
+    cursor: pointer;
+    width: 60%;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+.owner-field-card > button:hover{
+    background-color: #16a34a;
+}
+
+@media (max-width: 1200px) {
+    .owner-fields-list{
+        grid-template-columns: 1fr;
+    }
+    .owner-fields-container{
+        width: 100%;
+    }
+}
+
 
 @media (max-width: 1000px) {
     .profile{
@@ -363,12 +509,37 @@
         align-items: center;
     }
 
+    .reserves-active-buttons > .logo{
+        margin-left: 0;
+    }
+
+    
+
 }
 
 @media (max-width: 600px) {
     
     .reserves-image img{
            
-            height: 190px;
-        }
+        height: 190px;
+    }
+    .owner-field-card{
+        max-width: 350px;
+    }
+    .owner-field-card > img{
+
+        height: 250px;
+
+    }
+    .owner-field-card-details{
+        display:flex;
+        flex-direction: column;
+    }
+    .owner-field-card-details > .logo{
+        margin-left: 0;
+    }
+    .owner-field-card button{
+        width: 90%;
+    }
+    
 }

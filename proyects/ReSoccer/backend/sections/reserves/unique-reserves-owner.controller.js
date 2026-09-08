@@ -1,7 +1,6 @@
 import { uniqueReservesOwner } from "./unique-reserves-owner.services.js";
 
 export function uniqueReservesOwnerController(req, res) {
-    console.log("Entró al controlador");
     const ownerId = req.user.user_id;
 
     uniqueReservesOwner(ownerId)

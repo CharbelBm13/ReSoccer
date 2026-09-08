@@ -22,6 +22,7 @@ export function UserProfile(){
         <div className="page">
                         <Header />
                         <main className="profile">
+                            <h2>Mis Reservas</h2>
                             <HeaderProfile reservasProximas={proximasReservas} reservasPasadas={pasadasReservas} />
                             <AllReserves reservasProximas={proximasReservas} reservasPasadas={pasadasReservas} fields={fields} setProximasReservas={setProximasReservas} />
                         </main>

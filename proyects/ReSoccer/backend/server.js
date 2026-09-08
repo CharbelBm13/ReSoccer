@@ -14,6 +14,8 @@ import deleteReserveRoutes from "./sections/reserves/delete-reserve.routes.js";
 import uniqueReservesOwnerRoutes from "./sections/reserves/unique-reserves-owner.routes.js";
 import getOwnersRoutes from "./sections/users/get-owners.routes.js";
 import addFieldRoutes from "./sections/fields/add-field.routes.js";
+import ownerFieldsRoutes from "./sections/fields/owner-fields.routes.js";
+
 
 import dotenv from "dotenv";
 
@@ -35,6 +37,7 @@ app.use ("/users", deleteUsersRoutes);
 app.use ("/users", getOwnersRoutes);
 app.use("/fields", fieldsRoutes);
 app.use("/fields", addFieldRoutes);
+app.use("/fields", ownerFieldsRoutes);
 app.use("/reserves", uniqueReservesOwnerRoutes);
 app.use("/reserves", reservesRoutes);
 app.use("/reserves", getReservesRoutes);

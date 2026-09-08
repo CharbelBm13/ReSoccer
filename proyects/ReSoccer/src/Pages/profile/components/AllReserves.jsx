@@ -12,7 +12,6 @@ export function AllReserves({ reservasProximas, reservasPasadas,fields, setProxi
     const pasadasReservas = reservasPasadas;
     return (
         <div className="reserves-container">
-                                        <h2>Mis Reservas</h2>
                                         <div className="reserves-filters">
                                             <div className="reserves-active-buttons"> 
                                                 <button className={`logo ${actuales ? "active" : ""}`} onClick={() => setActuales(true)}><LuCalendarCheck2 style={{width: '15px', height: '15px',color: ' #1E293B'}} /> Próximas ({proximasReservas.length})</button>

@@ -111,7 +111,7 @@ export function AddField( {onSubmit}) {
                                     <textarea id="description" placeholder="Descripción del campo" rows ="1" required {...register("description")}></textarea> 
                                 </div>
 
-                                <button id ="reg-button" type="submit">Registrarse</button>
+                                <button id ="reg-button" type="submit">Añadir Campo</button>
 
                             </form>
         </div>

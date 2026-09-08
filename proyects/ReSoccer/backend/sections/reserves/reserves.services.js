@@ -39,7 +39,8 @@ export async function createReserve(data){
 
                 try{
                     await sendEmail(email, "Reserva confirmada", `Su reserva para el campo con ID ${field_id} el día ${date} a las ${hour} ha sido confirmada.`);
-                    await sendEmail(ownerEmail, "Nueva reserva", `Se ha realizado una nueva reserva para el campo con ID ${field_id} el día ${date} a las ${hour}.`);
+                    await sendEmail(ownerEmail, "Nueva reserva", `Se ha realizado una nueva reserva para el campo con ID ${field_id} el día ${date} a las ${hour}.
+                        Reserva realizada por el usuario con email ${email}.`);
                 } catch (error) {
                     console.log("ERROR SENDING EMAIL:", error);
                 }
