@@ -48,11 +48,14 @@ export function Footer (){
                         <GiSoccerBall style={{ width: '40px', height: '40px',color: '#6EC1E4' }} />
                         <h2>ReSoccer</h2>
                     </div>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta tenetur corrupti adipisci quam, quis sed hic illum numquam.</p>
+                    <p>Tu lugar de confianza para reservar tus campos favoritos de Jerez, juega cuando y donde quieras.</p>
                 </div>
 
             </div>
-
+            <hr></hr>
+            <div className="footer-copy">
+                <p>&copy; 2026 ReSoccer. Todos los derechos reservados.</p>
+            </div>
         </footer>
 
     )

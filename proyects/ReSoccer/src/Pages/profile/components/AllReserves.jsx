@@ -5,13 +5,21 @@ import { ReserveCard } from "./ReserveCard.jsx";
 import { ReserveCardPasadas } from "./ReserveCardPasadas.jsx";
 
 import { useState } from "react";
+import { useAuth } from "../../../Context/useAuth.jsx";
 
 export function AllReserves({ reservasProximas, reservasPasadas,fields, setProximasReservas }) {
     const [actuales, setActuales] = useState(true);
     const proximasReservas = reservasProximas;
     const pasadasReservas = reservasPasadas;
+    const {user} = useAuth(); 
+
     return (
         <div className="reserves-container">
+                                {user.role === 3 && (
+                                    <div className="user-header">
+                                        <h2>Mis Reservas</h2>
+                                    </div> 
+                                )}
                                         <div className="reserves-filters">
                                             <div className="reserves-active-buttons"> 
                                                 <button className={`logo ${actuales ? "active" : ""}`} onClick={() => setActuales(true)}><LuCalendarCheck2 style={{width: '15px', height: '15px',color: ' #1E293B'}} /> Próximas ({proximasReservas.length})</button>

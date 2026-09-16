@@ -8,8 +8,11 @@ export function Reserves() {
         <div className="page">
             <Header />
             <main className="reserves">
-                <h1>Reservas</h1>
-                <p>Bienvenido a la página de reservas.</p>
+                <div className="reserves-header">
+                    <h1>Reserva tu Campo</h1>
+                    <p>Consulta la disponibilidad de nuestros campos de los proximos 10 días y realiza tu reserva de manera rápida y sencilla.</p>
+                </div>
+                
                 <ReservesTable />
             </main>
             <Footer/>

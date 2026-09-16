@@ -32,10 +32,13 @@ return (
     <div className="page">
         <Header />
         <main className="fields">
-            <h1 className="text-5xl font-bold text-red-500">
-                Campos de Futbol
-            </h1>
-            <p>Bienvenido a la página de campos.</p>
+            <div className="fields-header">
+                <h1>Campos de Fútbol</h1>
+                <p>Explora ya nuestro catálogo de campos de fútbol 5,7 y 11, 
+                con las mejores instalaciones para tus partidos y entrenamientos.
+                </p>
+            </div>
+            
 
             <div className="fields-container">
                 {fields.map((field,index) => {

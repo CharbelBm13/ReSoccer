@@ -7,7 +7,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-family: "Geist", system-ui, sans-serif;
+}
+.footer hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid  #e2e8f0a7;
+    opacity: 0.4;
 }
 
 .footer-sections {
@@ -32,6 +38,14 @@
     height: fit-content;
 }
 
+.footer-izq > h2 {
+    font-weight: 625;
+}
+.footer-mid > h2{
+    font-weight: 625;
+}
+
+
 
 /* LOGO */
 .footer-logo {
@@ -42,10 +56,23 @@
 
 /* TEXTOS */
 .footer p {
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(1rem, 2vw, 1.1rem);
     text-align: left;
     margin: 0;
+    font-family: "Geist", system-ui, sans-serif;
+    opacity: 0.9;
 }
+
+
+.footer-copy {
+    width: 100%;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
 
 
 /* AJUSTES PARA MOVIL */
@@ -69,11 +96,3 @@
     }
 }
 
-@media (max-width: 760px) {
-
-    
-
-    .footer p {
-        font-size: 12px;
-    }
-}

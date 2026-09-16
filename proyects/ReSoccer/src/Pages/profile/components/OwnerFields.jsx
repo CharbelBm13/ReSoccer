@@ -8,12 +8,13 @@ import { GrMapLocation } from "react-icons/gr";
 import { TbClockHour9 } from "react-icons/tb";
 import { RiMoneyEuroBoxLine } from "react-icons/ri";
 
-
+import { useNavigate } from "react-router-dom";
 
 export function OwnerFields() {
 
     const [ownerFields, setOwnerFields] = useState([]);
     const {token} = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         if (token) {
@@ -55,7 +56,10 @@ export function OwnerFields() {
                             </div>
                             <hr />
                         </div>
-                        <button>Editar</button>
+                        <button onClick={() => {navigate(`/fields/edit/${field.field_id}`, {
+                            state: field
+                        });
+                        }}>Editar</button>
                     </div>
                 )}
                 )}
