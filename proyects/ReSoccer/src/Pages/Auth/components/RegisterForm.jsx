@@ -95,7 +95,7 @@ export function RegisterForm( {onSubmit}) {
                                 <div className="input">
 
                                    <input type="password" id="password" placeholder="Contraseña"
-                                    {...register("pass",{required:true,min:8})}
+                                    {...register("pass",{required:true,minLength:8})}
                                     className={errors.pass ? "input-error" : ""}
                                    >
                                    </input> 
@@ -103,7 +103,7 @@ export function RegisterForm( {onSubmit}) {
                                 </div>
 
                                 {errors.pass?.type === 'required' && (<p className="error-msg">⚠️ Este campo es obligatorio ⚠️</p>)}
-                                {errors.pass?.type === 'min' && (<p className="error-msg">⚠️ La Contraseña debe tener al menos 8 Caracteres ⚠️</p>)}
+                                {errors.pass?.type === 'minLength' && (<p className="error-msg">⚠️ La Contraseña debe tener al menos 8 Caracteres ⚠️</p>)}
                                 
                                 {/* REPETIR CONTRASEÑA */}
                                 

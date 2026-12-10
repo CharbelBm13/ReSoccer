@@ -1,5 +1,5 @@
 export function addField(data,token){
-    return fetch("http://192.168.0.17:3000/fields/add",{
+    return fetch("http://192.168.0.83:3000/fields/add",{
                 method : "POST",
                 headers:{
                     "Content-Type": "application/json",

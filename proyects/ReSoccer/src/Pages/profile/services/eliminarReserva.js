@@ -2,7 +2,7 @@
 export function eliminarReserva(id ){
 
   
-            return fetch(`http://192.168.0.17:3000/reserves/${id}`,{
+            return fetch(`http://192.168.0.83:3000/reserves/${id}`,{
                 method : "DELETE",    
             }).then(res => {
             if (!res.ok) {

@@ -55,11 +55,11 @@
     border-radius: 8px;
     border: none;
     background-color: #22C55E;
-    color: white;
+    color: #1e291e;
     opacity: 1;
     font-size: 20px;
     padding: 0.5rem;
-    font-weight: bold;
+    font-weight: 550;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
 
     transition: transform 0.3s ease;

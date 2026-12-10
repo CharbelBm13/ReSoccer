@@ -179,16 +179,16 @@ export function ReservesTable() {
 
                             const fullDate = day.fullDate.toISOString().split("T")[0];
 
-                            const ocupada = reservas.some(
+                            const ocupada = reservas.some( //comprueba si esta la celda ocupada 
                                 reserva =>
-                                    reserva.date === fullDate &&
+                                    reserva.date === fullDate && 
                                     reserva.hour === hour &&
                                     reserva.field_id === selectedField?.field_id
                             );
                             return (
                                 <td key={`${day.date}-${hour}`} className="table-cell px-8 py-5">
-                                    <button
-                                        disabled={ocupada}
+                                    <button //dependiendo de si esa casilla tiene o no reserva previa, el boton tendra un comportamiento u otro
+                                        disabled={ocupada} 
                                         className={`reserve-button ${ocupada ? "button-occupied " : selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "button-selected": "button-not-selected"}`}
                                         onClick={() => setSelectedCell({day, hour})}
                                     >{ocupada ? "Reservado" : selectedCell?.day?.date === day.date && selectedCell?.hour === hour ? "✓" : "Libre"}</button>
@@ -206,13 +206,13 @@ export function ReservesTable() {
             <div className="reserve-data-content">
                 
                 <div className="selected-cell-info">
-                    {selectedCell ? (
+                    {selectedCell ? ( //dependiendo del valor que tenga el estado, mostrará o no la información
                         <p>{selectedField?.name}: {selectedCell.day.weekDay} {selectedCell.day.date} {selectedCell.day.month} a las {selectedCell.hour}</p>
                     ) : (
                         <p>No has seleccionado ninguna celda</p>
                     )}
                 </div>
-                <button className={`confirm-button ${selectedCell ? "": "disabled"}`} onClick={() => handleConfirmReservation({field_id: selectedField?.field_id, date: selectedCell?.day, hour: selectedCell?.hour})} >Confirmar Reserva</button>
+                <button disabled={!selectedCell} className={`confirm-button ${selectedCell ? "": "disabled"}`} onClick={() => handleConfirmReservation({field_id: selectedField?.field_id, date: selectedCell?.day, hour: selectedCell?.hour})} >Confirmar Reserva</button>
             </div>
            
          </div>

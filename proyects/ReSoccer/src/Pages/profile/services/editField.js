@@ -2,7 +2,7 @@
 export function editField( data, token,field_id ){
 
   
-            return fetch(`http://192.168.0.17:3000/fields/${field_id}`,{
+            return fetch(`http://192.168.0.83:3000/fields/${field_id}`,{
                 method : "PUT",
                 headers:{
                     "Content-Type": "application/json",

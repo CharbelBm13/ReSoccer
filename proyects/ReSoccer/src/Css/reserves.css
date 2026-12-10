@@ -134,21 +134,21 @@
 }
 
 .button-selected {
-    background-color: #2563eb; /* Blue background */
-    color: white; /* White text */
+    background-color: #2563eb; 
+    color: white; 
 }
 .button-not-selected {
-    background-color: #c9ffd2; /* Light gray background */
-    color: #2ec449; /* Dark gray text */
+    background-color: #c9ffd2; 
+    color: #505050; /* Dark gray text */
 }
 .button-not-selected:hover {
     background-color: #2ec449; /* Darker gray on hover */
     color: white; /* White text on hover */
 }
 .button-occupied {
-    background-color: #f87171; /* Red background */
-    color: white; /* White text */
-    cursor: not-allowed !important; /* Change cursor to indicate disabled state */
+    background-color: #f87171; 
+    color: white; 
+    cursor: not-allowed !important; 
 }
 .reserve-data {
     display: flex;

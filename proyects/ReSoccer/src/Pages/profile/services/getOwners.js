@@ -1,6 +1,6 @@
 
 export function getOwners(token) {
-    return fetch("http://192.168.0.17:3000/users/owners", {
+    return fetch("http://192.168.0.83:3000/users/owners", {
         headers: {
             "Authorization": `Bearer ${token}` // se hace uso del token por tema de seguridad y para asegurarse de que solo el admin es capaz de genera dicha consulta o recibir dichos datos.
         }
