@@ -7,6 +7,7 @@ import { useProfileData } from "./hooks/useProfileData.jsx";
 import { EditFieldForm } from "./components/EditFieldForm.jsx";
 import {editField} from "./services/editField.js";
 import Swal from "sweetalert2"; //libreria simple para un mensaje de alerta cunaod se quiera eliminar a un usuario
+import { Navigate } from "react-router-dom";
 
 import "../../Css/profile.css";
 import "../../Css/editfield.css";
@@ -17,11 +18,14 @@ export function EditField() {
     
     const { reservasProximasDueño, reservasPasadasDueño } = useProfileData();
     const { field_id } = useParams();
-    console.log("Field ID from params:", field_id);
     const { state: field } = useLocation(); //para recoger los valores del campo que se enviaron desde la lista de campos del dueño
-    const { token } = useAuth();
+    const { token,user } = useAuth();
     const navigate = useNavigate();
 
+
+    if (!user || user.role !== 2) {
+      return <Navigate to="/" replace />;
+    }
     
     function onSubmit(data){
           Swal.fire({

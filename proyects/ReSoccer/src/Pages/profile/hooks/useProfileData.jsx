@@ -29,6 +29,7 @@ export function useProfileData() {
         }, []); 
     
     useEffect(() => {
+        if (!user || !token) return;
             reservasUnicas(user.user_id, token).then(reservas => 
                 {
                     const proximas = reservas
@@ -48,12 +49,9 @@ export function useProfileData() {
     }, []);
 
     useEffect(() => {
+        if (!token || user?.role !== 2) return;
         reservasUnicasDueño(token).then(reservas => {
-            if (reservas.length === 0) {
-                console.log("No hay reservas");
-            } else {
-                console.log("Hay", reservas.length, "reservas");
-            }
+
             const proximas = reservas.filter(reserva => reserva.date >= fechaActual);
 
             const pasadas = reservas.filter(reserva => reserva.date < fechaActual);

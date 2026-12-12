@@ -1,5 +1,5 @@
 export function addField(data,token){
-    return fetch("http://192.168.0.83:3000/fields/add",{
+    return fetch(`${import.meta.env.VITE_API_URL}/fields/add`,{
                 method : "POST",
                 headers:{
                     "Content-Type": "application/json",

@@ -3,7 +3,7 @@
 export function editar(id, data, token ){
 
   
-            return fetch(`http://192.168.0.83:3000/users/${id}`,{
+            return fetch(`${import.meta.env.VITE_API_URL}/users/${id}`,{
                 method : "PUT",
                 headers:{
                     "Content-Type": "application/json",

@@ -1,6 +1,6 @@
 
 export const reservasUnicasDueño = (token) => {
-    return fetch("http://192.168.0.83:3000/reserves/owner",{
+    return fetch(`${import.meta.env.VITE_API_URL}/reserves/owner`,{
         headers: {
              "Authorization": `Bearer ${token}`
         }

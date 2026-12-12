@@ -7,16 +7,17 @@ import { useState,useEffect } from "react";
 import {getFields} from "../../home/services/getFields.js";
 import {enviarReserva} from "../services/enviarReserva.js";
 import {obtenerReservas} from "../services/obtenerReservas.js";
+import { useNavigate } from "react-router-dom";
 
 import { useLocation } from "react-router-dom";
 
 
 export function ReservesTable() {
   
-    const {token} = useAuth()
+    const {token,user} = useAuth()
     const { state } = useLocation(); // Obtener el estado pasado desde la página anterior, para asi saber que campo se selecciono y asi mostrarlo en la tabla de reservas
 
-
+    const navigate = useNavigate();
     const [selectedCell, setSelectedCell] = useState(null);
     const [fields, setFields] = useState([]);
     const [selectedField, setSelectedField] = useState(state?.fields|| null);
@@ -74,14 +75,31 @@ export function ReservesTable() {
 
 
     function handleConfirmReservation({field_id, date, hour}) {
-        const fullDate = date.fullDate;
-        const reserva = {
+        if (!user || !token) {
+        Swal.fire({ // Mensaje de alerta para que el usuario inicie sesión antes de poder hacer una reserva
+            icon: "warning",
+            title: "Debes iniciar sesión",
+            text: "Para realizar una reserva necesitas acceder a tu cuenta.",
+            showCancelButton: true,
+            confirmButtonText: "Iniciar sesión",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#22C55E"
+        }).then(result => {
+            if (result.isConfirmed) {
+                navigate("/login");
+            }
+        });
+
+        return;
+    } 
+        const fullDate = date.fullDate; 
+        const reserva = { // Se crea un objeto reserva con los datos necesarios para enviarlo al backend y que se haga la reserva
             field_id,
             date: fullDate.toISOString().split("T")[0],
             hour
         };
 
-          Swal.fire({
+          Swal.fire({ // Mensaje de alerta para confirmar la reserva antes de enviarla al backend
             title: "¿Estás seguro de confirmar la reserva?",
             showCancelButton: true,
             icon: "warning",
@@ -92,7 +110,7 @@ export function ReservesTable() {
                
             enviarReserva(reserva,token).then(()=>{
 
-                Swal.fire({
+                Swal.fire({ // Mensaje de alerta para informar al usuario que la reserva se ha realizado correctamente
                   title: "¡Reserva confirmada!",
                   text: "La reserva ha sido confirmada correctamente.",
                   icon: "success"
@@ -103,7 +121,20 @@ export function ReservesTable() {
                     setSelectedCell(null); // Reinicia la celda seleccionada después de confirmar la reserva
                 });
               })
-            }
+              .catch(error => {
+
+                    Swal.fire({
+                        title: "No se pudo realizar la reserva",
+                        text: error.message,
+                        icon: "error",
+                        confirmButtonText: "Aceptar"
+                    });
+
+                    obtenerReservas().then(data => {
+                        setReservas(data);
+                        setSelectedCell(null);
+                    });
+            })}
           });
        
       }

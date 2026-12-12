@@ -20,7 +20,6 @@ export function OwnerFields() {
         if (token) {
             getOwnerFields(token)
                 .then(data => {
-                    console.log("Fetched owner fields:", data);
                     setOwnerFields(data);
                 })
                 .catch(error => console.error(error));

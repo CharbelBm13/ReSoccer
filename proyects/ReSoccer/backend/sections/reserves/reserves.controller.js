@@ -12,9 +12,14 @@ export function reserveController (req, res) {
     createReserve(data)
         .then(results => res.json(results))
         .catch(err => {
-            console.log(err);
-            res.status(500).json({
-                message: err.message
+            if (err.code === "ER_DUP_ENTRY") {
+                return res.status(409).json({
+                    message: "Otro usuario acaba de reservar este horario."
+                });
+            }
+
+            return res.status(500).json({
+                message: "Error al realizar la reserva."
             });
         });
 } 

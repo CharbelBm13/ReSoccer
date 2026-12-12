@@ -7,7 +7,7 @@ export function insertar({ repass, ...data }){
         return;
     }
 
-            return fetch("http://192.168.0.83:3000/auth/register",{
+            return fetch(`${import.meta.env.VITE_API_URL}/auth/register`,{
                 method : "POST",
                 headers:{
                     "Content-Type": "application/json"

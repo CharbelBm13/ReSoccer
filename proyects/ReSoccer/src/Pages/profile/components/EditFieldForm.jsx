@@ -25,7 +25,7 @@ export function EditFieldForm( {onSubmit,field}) {
         <div className="add-field">
             <form className="add-field-form" onSubmit={handleSubmit(onSubmit)}>
 
-                                {/* NOMBRE Y APELLIDO */}
+                                {/* NOMBRE Y Ubicación */}
 
                                 
                                 <div className="input">
@@ -40,7 +40,7 @@ export function EditFieldForm( {onSubmit,field}) {
                                 </div>
                                 
                                
-                                {/* EMAIL */}
+                                {/* PRECIO */}
 
                                 <div className="input">
                                     <label htmlFor="price">Precio</label>
@@ -48,7 +48,7 @@ export function EditFieldForm( {onSubmit,field}) {
                                 
                                 </div>
                              
-
+                                {/* CAPACIDAD Y TIPO DE SUELO */}
                                 <div className="input">
                                     
                                     <label htmlFor ="players">Capacidad</label>
@@ -69,7 +69,7 @@ export function EditFieldForm( {onSubmit,field}) {
                                 </div>
 
 
-                                {/* CONTRASEÑA */}
+                                {/* URL DE LA IMAGEN */}
 
                                 
                                 <div className="input">
@@ -77,7 +77,7 @@ export function EditFieldForm( {onSubmit,field}) {
                                     <input type="url" id="image" placeholder="Url Imagen" required {...register("img_url")}></input> 
                                 </div>
 
-                                {/* REPETIR CONTRASEÑA */}
+                                {/* HORARIOS DE RESERVA */}
                                 
                                 
                                 <div className="input">
@@ -89,6 +89,8 @@ export function EditFieldForm( {onSubmit,field}) {
                                     <label htmlFor ="hora_fin">Hora fin de Reservas</label>
                                     <input id="hora_fin" type="time" required {...register("hora_fin")}></input> 
                                 </div>
+
+                                {/* PROPIETARIO Y DESCRIPCIÓN */}
 
                                 <div className="input">
 

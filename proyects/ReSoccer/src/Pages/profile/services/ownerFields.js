@@ -1,6 +1,6 @@
 export function getOwnerFields(token) {
 
-    return fetch("http://192.168.0.83:3000/fields/owner", {
+    return fetch(`${import.meta.env.VITE_API_URL}/fields/owner`, {
         headers: {
             "Authorization": `Bearer ${token}`
         }

@@ -3,7 +3,7 @@
 
 export function loguear(data) {
 
-    return fetch("http://192.168.0.83:3000/auth/login",{
+    return fetch(`${import.meta.env.VITE_API_URL}/auth/login`,{
             method : "POST",
             headers:{   
                 "Content-Type": "application/json"

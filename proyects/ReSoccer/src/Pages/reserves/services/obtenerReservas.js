@@ -1,6 +1,6 @@
 
 export const obtenerReservas = () => {
-    return fetch("http://192.168.0.83:3000/reserves")
+    return fetch(`${import.meta.env.VITE_API_URL}/reserves`)
         .then(res => res.json())
         .then(data => {
             return data;

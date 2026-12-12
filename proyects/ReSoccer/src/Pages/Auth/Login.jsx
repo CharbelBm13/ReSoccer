@@ -2,6 +2,7 @@ import "../../Css/login.css";
 import "@fontsource/geist-sans";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 import {LoginForm} from "./components/LoginForm.jsx";
 
@@ -20,8 +21,22 @@ export function Login(){
     function onSubmit(data){
         loguear(data).then(result => {
             login(result.user, result.token);
-            navigate("/");
-        })
+            Swal.fire({
+                            icon: "success",
+                            title: "¡Inicio de sesión correcto!",
+                            text: "Bienvenido a ReSoccer",
+                            showConfirmButton: false,
+                            timer: 1500
+                        }).then(() => {    
+                             navigate("/")});
+                }).catch(error => 
+                    Swal.fire({
+                icon: "error",
+                title: "Error al iniciar sesión",
+                text: error.message,
+                confirmButtonText: "Aceptar",
+                confirmButtonColor: "#22C55E"
+            }));
 }
 
     

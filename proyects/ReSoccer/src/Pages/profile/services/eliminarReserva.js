@@ -2,7 +2,7 @@
 export function eliminarReserva(id ){
 
   
-            return fetch(`http://192.168.0.83:3000/reserves/${id}`,{
+            return fetch(`${import.meta.env.VITE_API_URL}/reserves/${id}`,{
                 method : "DELETE",    
             }).then(res => {
             if (!res.ok) {

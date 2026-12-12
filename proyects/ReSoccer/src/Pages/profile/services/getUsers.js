@@ -1,6 +1,6 @@
 
 export function getUsers(token) {
-    return fetch("http://192.168.0.83:3000/users", {
+    return fetch(`${import.meta.env.VITE_API_URL}/users`, {
         headers: {
             "Authorization": `Bearer ${token}` // se hace uso del token por tema de seguridad y para asegurarse de que solo el admin es capaz de genera dicha consulta o recibir dichos datos.
         }

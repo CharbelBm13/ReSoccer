@@ -3,7 +3,7 @@
 export function enviarReserva(reserva,token){
 
   
-            return fetch(`http://192.168.0.83:3000/reserves`,{
+            return fetch(`${import.meta.env.VITE_API_URL}/reserves`,{
                 method : "POST",
                 headers:{
                     "Content-Type": "application/json",
@@ -11,6 +11,10 @@ export function enviarReserva(reserva,token){
                 },
                 body: JSON.stringify(reserva)
             }).then(res => {
+
+                if (res.status === 409) {
+                    throw new Error("Otro usuario acaba de reservar este horario.");
+                }
                 if (!res.ok) {
                     throw new Error("Error enviando la reserva"); //controlar que realmente opueda hacerse bien el reistro en el backend antes de que se haga el alert de exito y te lleve al inicio
                 }

@@ -14,6 +14,8 @@ import { HeaderProfile } from "./HeaderProfile.jsx";
 import { useProfileData } from "../hooks/useProfileData.jsx";
 import {addField} from "../services/addField.js";
 
+import Swal from "sweetalert2";
+
 import { FiUsers } from "react-icons/fi";
 import { MdOutlineAddBox } from "react-icons/md";
 
@@ -30,8 +32,15 @@ export function AdminProfile() {
 
     function onSubmit(data){
             addField(data, token).then (() =>{
-                alert("Campo añadido con exito"); //Usar SWAR para que se vea mas bonito
-                navigate("/profile");
+                Swal.fire({
+                icon: "success",
+                title: "¡Campo añadido con éxito!",
+                text: "El campo ha sido añadido correctamente",
+                showConfirmButton: false,
+                timer: 1500
+            }).then(() => {
+                window.location.reload();
+            });
             })
             .catch(error => {
                 console.log(error);

@@ -3,7 +3,7 @@
 export function eliminarUsuario(id,token ){
 
   
-            return fetch(`http://192.168.0.83:3000/users/${id}`,{
+            return fetch(`${import.meta.env.VITE_API_URL}/users/${id}`,{
                 method : "DELETE",
                 headers:{
                     "Content-Type": "application/json",
