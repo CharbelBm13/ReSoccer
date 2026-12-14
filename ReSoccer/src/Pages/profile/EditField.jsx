@@ -62,7 +62,7 @@ export function EditField() {
       <Header />
         <main className="edit-field">
             <HeaderProfile reservasProximas={reservasProximasDueño} reservasPasadas={reservasPasadasDueño} />
-            <h1>Edit Field</h1>
+            <h1>Editar Campo</h1>
             <EditFieldForm field={field} onSubmit={onSubmit} />
         </main>
       <Footer />
